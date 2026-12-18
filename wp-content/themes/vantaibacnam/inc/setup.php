@@ -118,6 +118,10 @@ function vbn_assets() {
 add_filter( 'nav_menu_css_class', 'vbn_menu_class', 10, 3 );
 function vbn_menu_class( $classes, $item, $args ) {
 	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
+		// WordPress đánh dấu trang Tin tức là "cha" của mọi loại nội dung; chỉ giữ cho bài viết.
+		if ( (int) get_option( 'page_for_posts' ) === (int) $item->object_id && ! is_home() && ! is_singular( 'post' ) && ! is_category() && ! is_tag() && ! is_date() && ! is_author() ) {
+			$classes = array_diff( $classes, array( 'current_page_parent' ) );
+		}
 		if ( in_array( 'menu-item-has-children', $classes, true ) ) {
 			$classes[] = 'dropdown';
 		}

@@ -60,7 +60,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="menu-backdrop"></div>
 			<nav class="menu-box" aria-label="Menu di động">
 				<div class="upper-box">
-					<div class="nav-logo"><?php vbn_logo(); ?></div>
+					<div class="nav-logo"><?php vbn_logo( true ); ?></div>
 					<div class="close-btn" role="button" tabindex="0" aria-label="Đóng menu"><i class="icon fa fa-times"></i></div>
 				</div>
 				<ul class="navigation clearfix"><?php // script.js chép menu chính vào đây. ?></ul>

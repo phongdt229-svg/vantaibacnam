@@ -161,3 +161,73 @@ a.page-numbers:hover, .page-numbers.current, a.post-page-numbers:hover, .post-pa
 
 /* ---- Giảm chuyển động theo cài đặt của máy ---- */
 @media (prefers-reduced-motion: reduce) { .marquee-block { animation: none !important; } }
+
+/* ---- Tinh chỉnh so với mẫu: dễ đọc hơn, không ngắt chữ xấu ---- */
+.service-title, .about-title h3, .project-content h3, .blog-title, .breadcumb-title h1, .service-details-box-content h3 { text-wrap: balance; }
+a[href^="tel:"] { white-space: nowrap; }
+.single-about-box { height: calc(100% - 24px); }
+.vbn-team-btn { margin-top: -20px; }
+.vbn-content p, .vbn-content li, .vbn-content td { color: #4b5b57; }
+.vbn-content .has-text-color, .vbn-content .has-text-color p { color: inherit; }
+.seo-lead, .seo-note, .seo-price-table td, .seo-price-table caption, .seo-faq-item p,
+.about-section-one .section-desc p, .about-section-home2.inner .about-desc p, .team-section-one .section-desc p,
+.project-section-one .project-content p, .service-section-home2-classic .service-content p,
+.service-details-box-content p, .project-details-info p, .vbn-card p, .vbn-empty p, .vbn-note,
+.vbn-comments .blog-details-comment-content p, .vbn-comments .blog-details-comment-content span,
+.blog-details-content .meta-blog span, .call-text { color: #5a6b67 !important; }
+.banner-section-one .call-text { color: #fff !important; }
+.seo-price-table td:last-child { color: #c9431c !important; }
+#form-bao-gia ::placeholder, .contact-input-box ::placeholder, .widget_search ::placeholder { color: #6b7b77; opacity: 1; }
+.comment-form-cookies-consent label, .logged-in-as, .logged-in-as a { color: #4b5b57; }
+.blog-details-content .meta-blog { margin-bottom: 22px; }
+.service-details-icon-box .service-details-icon-thumb { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--theme-color2); }
+.service-details-icon-box .service-details-icon-thumb img { max-width: 30px; }
+.services-details-area, .project-details-area, .blog-details-area { padding-bottom: 100px; }
+.header-lower .navigation > li > a { white-space: nowrap; }
+@media (hover: none) {
+	.vbn-routes .project-content { opacity: 1 !important; visibility: visible !important; transform: none !important; bottom: 30px !important; }
+}
+
+/* Mẫu gốc đặt một mảng nền cao 1130px đè lên FAQ và chân trang: bỏ, tô nền trực tiếp. */
+.testimonial-section-one::before { display: none; }
+.seo-faq-section { background-color: #F0FDFE; }
+.latest-blog-section-one { margin-top: 0; }
+.page-wrapper main { background-color: #fff; }
+
+/* Đầu trang máy tính: menu, nút báo giá và nút danh mục luôn nằm trên một hàng. */
+.header-lower .outer-box .menubars { right: 0 !important; flex: none; }
+.main-header .menu-btn .btn-title, .main-header .menubars-text a { white-space: nowrap; }
+.main-header .header-lower .outer-box .theme-btn::before { left: auto; right: 51px; }
+@media (min-width: 1200px) {
+	header.main-header .header-lower { padding-right: 0; }
+	header.main-header .header-lower .main-box .nav-outer { width: auto; flex: 1 1 0; min-width: 0; gap: 24px; justify-content: space-between; }
+	header.main-header .header-lower .main-box .navigation { display: flex; flex-wrap: nowrap; }
+	header.main-header .header-lower .main-box .navigation > li { flex: none; }
+	header.main-header .header-lower .main-box .outer-box { flex: none; gap: 20px; padding-right: 30px; }
+	header.main-header .header-lower .main-box .outer-box .theme-btn { margin-right: 0; }
+}
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+	header.main-header .header-lower .main-box .navigation > li { margin-right: 14px; }
+	header.main-header .header-lower .main-box .menubars-text { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+	header.main-header .header-lower .main-box .logo-box { width: 210px; min-width: 0; flex: none; margin-right: 10px; }
+	header.main-header .header-lower .main-box .navigation > li { margin-right: 4px; }
+	header.main-header .header-lower .main-box .navigation > li > a { font-size: 16px; }
+}
+.header-lower .navigation li ul li a, .sticky-header .navigation li ul li a { text-transform: none !important; line-height: 1.4 !important; }
+.main-header .main-menu .navigation > li > ul { min-width: 280px; }
+
+/* Be Vietnam Pro rộng hơn font mẫu một chút. */
+.banner-section-one .banner-title h1 { letter-spacing: -.5px; }
+.sec-title .section-title .title { letter-spacing: -.8px; }
+.widget-sidber-contact-box .widget-sidber-contact-btn a { padding: 14px 30px !important; margin-top: 30px !important; white-space: nowrap; }
+
+/* Chừa chỗ cho mũi tên của mục có menu con; dưới 1200px chỉ dùng menu di động. */
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+	header.main-header .header-lower .main-box .navigation > li.dropdown { margin-right: 18px; }
+}
+@media (max-width: 1199.98px) {
+	.main-header .header-lower .main-menu, .main-header .header-lower .menubars { display: none !important; }
+	.main-header .header-lower .main-box .nav-outer { width: auto; margin-left: auto; gap: 0; }
+}

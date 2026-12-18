@@ -28,7 +28,7 @@ vbn_breadcrumb();
 						<?php endif; ?>
 						<div class="blog-details-content">
 							<div class="meta-blog">
-								<span class="mate-text"><?php the_author(); ?></span>
+								<span class="mate-text"><?php echo esc_html( vbn_author() ); ?></span>
 								<span><i class="fa-regular fa-calendar-days"></i><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'd/m/Y' ) ); ?></time></span>
 								<?php if ( has_category() ) : ?>
 									<span><img src="<?php echo vbn_img( 'inner-image/category-icon.png' ); ?>" alt=""><?php the_category( ', ' ); ?></span>

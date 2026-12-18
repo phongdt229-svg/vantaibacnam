@@ -108,6 +108,7 @@ function vbn_demo_item( $type, $slug, $title, $args = array() ) {
 				'post_status'  => 'publish',
 				'post_name'    => $slug,
 				'post_title'   => $title,
+				'post_date'    => isset( $args['date'] ) ? $args['date'] : current_time( 'mysql' ),
 				'post_excerpt' => isset( $args['excerpt'] ) ? $args['excerpt'] : '',
 				'post_content' => isset( $args['content'] ) ? vbn_demo_blocks( $args['content'] ) : '',
 				'menu_order'   => isset( $args['order'] ) ? $args['order'] : 0,
@@ -133,6 +134,10 @@ function vbn_demo_import() {
 	foreach ( require VBN_PATH . '/inc/demo-content.php' as $type => $items ) {
 		foreach ( $items as $order => $item ) {
 			$item['order'] = 'post' === $type ? 0 : $order + 1;
+			if ( 'post' === $type ) {
+				// Cách nhau một phút để giữ đúng thứ tự mới → cũ.
+				$item['date'] = wp_date( 'Y-m-d H:i:s', time() - ( count( $items ) - $order ) * MINUTE_IN_SECONDS );
+			}
 			list( $id, $new ) = vbn_demo_item( $type, $item['slug'], $item['title'], $item );
 			$ids[ $item['slug'] ] = $id;
 			$created             += $new;

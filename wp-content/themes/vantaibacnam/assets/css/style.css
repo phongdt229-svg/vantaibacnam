@@ -36,7 +36,7 @@ License: copyright commercial
 29. Clients Section
 30. Main Footer
 **********************************************/
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
 @import url("animate.css");
 @import url("swiper.min.css");
 @import url("magnific.css");
@@ -88,7 +88,7 @@ License: copyright commercial
   --link-color: #0B4654;
   --link-hover-color: #5b8c51;
   --text-font: "Noto Sans", sans-serif;
-  --title-font: "Outfit", sans-serif;
+  --title-font: "Be Vietnam Pro", sans-serif;
   --body-font-size: 16px;
   --body-line-height: 28px;
   --body-font-weight: 400;
@@ -2982,7 +2982,7 @@ Section Title
 }
 .banner-section-one .banner-content-wrap .banner-info-box .banner-call-info .call-number {
   color: var(--theme-color-white);
-  font-family: Outfit;
+  font-family: var(--title-font);
   font-weight: 500;
   font-size: 22px;
 }
@@ -14598,7 +14598,7 @@ Section Title
 
 .search-popup .form-group input::placeholder {
   font-size: 18px;
-  font-family: "Montserrat", sans-serif;
+  font-family: var(--title-font);
 }
 
 .search-popup .form-group input[type=submit],
@@ -16783,7 +16783,7 @@ Section Title
   font-size: 16px;
   color: var(--theme-color-white);
   font-weight: 400;
-  font-family: "Inter";
+  font-family: var(--title-font);
   text-decoration: none;
   background: var(--theme-color2);
   padding: 16px 98px 15px;
@@ -16928,7 +16928,7 @@ Section Title
   font-size: 16px;
   color: var(--theme-color-white);
   font-weight: 400;
-  font-family: "Inter";
+  font-family: var(--title-font);
   text-decoration: none;
   background: var(--theme-color2);
   padding: 16px 98px 15px;
