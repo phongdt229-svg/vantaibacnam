@@ -18,12 +18,12 @@ function vbn_sections() {
 		'contact' => array(
 			'Thông tin liên hệ',
 			array(
-				'phone'     => array( 'Hotline', 'text', '0123 456 789' ),
+				'phone'     => array( 'Hotline', 'text', '0946 602 838' ),
 				'zalo'      => array( 'Zalo: số điện thoại hoặc link zalo.me (để trống = dùng số hotline)', 'text', '' ),
 				'show_float' => array( 'Hiện nút nổi Zalo và hotline', 'checkbox', '1' ),
-				'email'     => array( 'Email', 'email', 'lienhe@vantaibacnam.vn' ),
-				'address'   => array( 'Địa chỉ', 'text', 'Số 1 Đường ABC, Quận XYZ, Hà Nội' ),
-				'city'      => array( 'Tỉnh/Thành phố (dùng cho schema)', 'text', 'Hà Nội' ),
+				'email'     => array( 'Email', 'email', 'lienhe@vantaibacnam.net' ),
+				'address'   => array( 'Địa chỉ', 'text', 'Khu phố Trung Lương, phường Trung An, tỉnh Đồng Tháp' ),
+				'city'      => array( 'Tỉnh/Thành phố (dùng cho schema)', 'text', 'Đồng Tháp' ),
 				'areas'     => array( 'Khu vực hoạt động', 'text', 'Hà Nội – Đà Nẵng – TP. Hồ Chí Minh' ),
 				'hours'     => array( 'Giờ làm việc', 'text', 'Thứ 2 - Thứ 7: 7:30 - 18:00, Chủ nhật nghỉ' ),
 				'facebook'  => array( 'Link Facebook', 'url', '' ),

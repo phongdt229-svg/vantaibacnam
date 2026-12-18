@@ -36,20 +36,6 @@ License: copyright commercial
 29. Clients Section
 30. Main Footer
 **********************************************/
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
-@import url("animate.css");
-@import url("swiper.min.css");
-@import url("magnific.css");
-@import url("linear.css");
-@import url("fontawesome-free.css");
-@import url("fontawesome.css");
-@import url("flaticon.css");
-@import url("flaticon-set-business.css");
-@import url("tm-bs-mp.css");
-@import url("tm-utility-classes.css");
-@import url("odometer-theme-default.css");
-@import url("cusor-text.css");
-@import url("nice-select.css");
 :root {
   --theme-color-white: #ffffff;
   --theme-color-white-rgb: 255, 255, 255;
@@ -2788,7 +2774,7 @@ Section Title
   }
 }
 .banner-section-one .banner-wrapper {
-  background: url(../images/main-home/banner-bg.png);
+  background: url(../images/main-home/banner-bg.webp);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -2857,7 +2843,7 @@ Section Title
   font-size: 25px;
 }
 .banner-section-one .banner-content-wrap {
-  background: url(../images/main-home/banner-conent-bg.png);
+  background: url(../images/main-home/banner-conent-bg.webp);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -5039,7 +5025,7 @@ Section Title
 }
 
 .service-section-home2-classic {
-  background-image: url(../images/home2-classic/service-bg.png);
+  background-image: url(../images/home2-classic/service-bg.webp);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -5818,7 +5804,7 @@ Section Title
   gap: 25px;
 }
 .about-section-home2 .about-counter-wrapper .about-counter {
-  background-image: url(../images/home2/about-bg1.png);
+  background-image: url(../images/home2/about-bg1.webp);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -5850,7 +5836,7 @@ Section Title
   background-color: transparent;
 }
 .about-section-home2 .about-counter-wrapper .about-counter.two {
-  background-image: url(../images/home2/about-bg2.png);
+  background-image: url(../images/home2/about-bg2.webp);
   padding: 32px 90px 10px 40px;
 }
 @media (min-width: 1200px) and (max-width: 1399.98px) {
@@ -7000,7 +6986,7 @@ Section Title
 }
 .why-choose-section-one .why-choose-wrapper .why-choose-counter {
   position: absolute;
-  background-image: url(../images/main-home/choose-skill-bg.png);
+  background-image: url(../images/main-home/choose-skill-bg.webp);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
@@ -16739,7 +16725,7 @@ Section Title
   font-size: 16px;
 }
 .services-details-area .widget-sidber-contact-box {
-  background-image: url(../images/inner-image/sidber-contact.png);
+  background-image: url(../images/inner-image/sidber-contact.webp);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -16889,7 +16875,7 @@ Section Title
   margin-top: 6px;
 }
 .project-details-area .widget-sidber-contact-box {
-  background-image: url(../images/inner-image/sidber-contact.png);
+  background-image: url(../images/inner-image/sidber-contact.webp);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;

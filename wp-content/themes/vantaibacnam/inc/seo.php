@@ -239,7 +239,7 @@ function vbn_schema_home( $home, $business ) {
 		'address'     => array(
 			'@type'           => 'PostalAddress',
 			'streetAddress'   => vbn_opt( 'address' ),
-			'addressLocality' => vbn_opt( 'city' ),
+			'addressRegion'  => vbn_opt( 'city' ),
 			'addressCountry'  => 'VN',
 		),
 		'areaServed'  => 'Việt Nam',

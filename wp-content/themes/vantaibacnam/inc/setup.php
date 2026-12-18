@@ -92,20 +92,38 @@ function vbn_widgets() {
 	}
 }
 
+/** Phiên bản file theo giờ sửa: sửa CSS/JS là trình duyệt của khách tải bản mới ngay. */
+function vbn_ver( $file ) {
+	$time = file_exists( VBN_PATH . $file ) ? filemtime( VBN_PATH . $file ) : 0;
+	return $time ? (string) $time : VBN_VERSION;
+}
+
+add_filter( 'wp_resource_hints', 'vbn_font_hints', 10, 2 );
+function vbn_font_hints( $urls, $type ) {
+	if ( 'preconnect' === $type ) {
+		$urls[] = array(
+			'href' => 'https://fonts.gstatic.com',
+			'crossorigin',
+		);
+	}
+	return $urls;
+}
+
 add_action( 'wp_enqueue_scripts', 'vbn_assets' );
 function vbn_assets() {
-	$css = VBN_URL . '/assets/css/';
-	wp_enqueue_style( 'vbn-bootstrap', $css . 'bootstrap.min.css', array(), '5.0.2' );
-	wp_enqueue_style( 'vbn-style', $css . 'style.css', array( 'vbn-bootstrap' ), VBN_VERSION );
-	wp_enqueue_style( 'vbn-responsive', $css . 'responsive.css', array( 'vbn-style' ), VBN_VERSION );
-	wp_enqueue_style( 'vbn-seo', $css . 'seo.css', array( 'vbn-responsive' ), VBN_VERSION );
-	wp_enqueue_style( 'vbn-wp', $css . 'wp.css', array( 'vbn-seo' ), VBN_VERSION );
-
+	wp_enqueue_style( 'vbn-fonts', 'https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	$prev = 'vbn-fonts';
+	foreach ( array( 'bootstrap.min', 'swiper.min', 'linear', 'fontawesome-free', 'cusor-text', 'nice-select', 'style', 'responsive', 'seo', 'wp' ) as $file ) {
+		$handle = 'vbn-' . str_replace( '.', '-', $file );
+		$path   = '/assets/css/' . $file . '.css';
+		wp_enqueue_style( $handle, VBN_URL . $path, array( $prev ), vbn_ver( $path ) );
+		$prev = $handle;
+	}
 	$files = array( 'popper.min', 'bootstrap.min', 'magnific', 'wow', 'appear', 'swiper.min', 'waypoints.min', 'jquery.counterup.min', 'nice-select', 'gsap.min', 'ScrollTrigger.min', 'ScrollToPlugin.min', 'SplitText', 'cusor-text', 'script' );
 	$prev  = 'jquery';
 	foreach ( $files as $file ) {
 		$handle = 'vbn-' . strtolower( str_replace( '.', '-', $file ) );
-		wp_enqueue_script( $handle, VBN_URL . '/assets/js/' . $file . '.js', array( $prev ), VBN_VERSION, true );
+		wp_enqueue_script( $handle, VBN_URL . '/assets/js/' . $file . '.js', array( $prev ), vbn_ver( '/assets/js/' . $file . '.js' ), true );
 		$prev = $handle;
 	}
 

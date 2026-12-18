@@ -105,7 +105,7 @@ function vbn_contact_form() {
 				</div></div>
 				<div class="col-md-6"><div class="form-box">
 					<input type="tel" name="vbn_phone" placeholder="Số điện thoại *" aria-label="Số điện thoại" maxlength="20" autocomplete="tel" required>
-					<i class="fa-solid fa-circle-phone"></i>
+					<i class="fa-solid fa-phone"></i>
 				</div></div>
 				<div class="col-md-6"><div class="form-box">
 					<input type="email" name="vbn_email" placeholder="Email" aria-label="Email" maxlength="120" autocomplete="email">

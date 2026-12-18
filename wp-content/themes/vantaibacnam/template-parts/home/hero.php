@@ -5,7 +5,7 @@
  * @package vantaibacnam
  */
 
-$hero_image = vbn_opt( 'hero_image' ) ? vbn_opt( 'hero_image' ) : VBN_URL . '/assets/images/main-home/banner-img.png';
+$hero_image = vbn_opt( 'hero_image' ) ? vbn_opt( 'hero_image' ) : vbn_img( 'main-home/banner-img.png' );
 ?>
 <div class="banner-section-one">
 	<div class="container-fulid">

@@ -285,3 +285,10 @@ a[href^="tel:"] { white-space: nowrap; }
 	body:has(.vbn-float) { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
 	body:has(.vbn-float) .scroll-to-top { bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
+
+/* Phần còn dùng của animate.css và tm-bs-mp.css (hai file này đã bỏ). */
+.animated { animation-duration: 1s; animation-fill-mode: both; }
+.slideInDown { animation-name: slideInDown; }
+@keyframes slideInDown { from { transform: translate3d(0, -100%, 0); visibility: visible; } to { transform: translate3d(0, 0, 0); } }
+.mt-30 { margin-top: 30px !important; }
+.mb-20 { margin-bottom: 20px !important; }

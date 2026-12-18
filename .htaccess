@@ -1,3 +1,20 @@
+# BEGIN Tang toc Van Tai Bac Nam
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/rss+xml application/xml image/svg+xml font/ttf
+</IfModule>
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType text/css "access plus 1 year"
+	ExpiresByType application/javascript "access plus 1 year"
+	ExpiresByType text/javascript "access plus 1 year"
+	ExpiresByType image/webp "access plus 1 month"
+	ExpiresByType image/png "access plus 1 month"
+	ExpiresByType image/jpeg "access plus 1 month"
+	ExpiresByType image/svg+xml "access plus 1 month"
+	ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+# END Tang toc Van Tai Bac Nam
+
 # BEGIN Bao mat Van Tai Bac Nam
 Options -Indexes
 <FilesMatch "(?i)^(wp-config.*|readme\.html|license\.txt|xmlrpc\.php|error_log|.*\.(log|sql|bak|old|orig|save|swp|ini|sh))$">

@@ -105,7 +105,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="sidebar-area offcanvas offcanvas-end" id="menubar" tabindex="-1" aria-label="Thông tin liên hệ">
 		<div class="offcanvas-header">
 			<div class="logo"><?php vbn_logo( true ); ?></div>
-			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"><i class="fa-regular fa-xmark"></i></button>
+			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
 		</div>
 		<div class="offcanvas-body sidebar__body">
 			<h5 class="text-white mb-20">Giới thiệu</h5>

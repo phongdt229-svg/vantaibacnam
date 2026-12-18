@@ -11,6 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** URL ảnh đi kèm theme (đã escape). */
 function vbn_img( $path ) {
+	$webp = preg_replace( '/\.(png|jpe?g)$/', '.webp', $path );
+	if ( $webp !== $path && 0 !== strpos( $path, 'favicon' ) && file_exists( VBN_PATH . '/assets/images/' . $webp ) ) {
+		$path = $webp; // Bản nhẹ hơn của cùng ảnh.
+	}
 	return esc_url( VBN_URL . '/assets/images/' . $path );
 }
 
