@@ -1,0 +1,63 @@
+<?php
+/**
+ * Template Name: Giới thiệu
+ *
+ * @package vantaibacnam
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+get_header();
+vbn_breadcrumb();
+$about_items = array_slice( vbn_lines( 'why_items', 2 ), 0, 2 );
+?>
+<section class="about-section-home2 inner">
+	<div class="auto-container">
+		<div class="row">
+			<div class="col-lg-6">
+				<?php vbn_sec_title( 'Giới thiệu', vbn_opt( 'about_title' ), 'title-anim', '', false ); ?>
+				<div class="about-thumb"><figure class="reveal"><img src="<?php echo vbn_img( 'home2/about-thumb.png' ); ?>" alt="Vận tải hàng hóa Bắc Nam"></figure></div>
+			</div>
+			<div class="col-lg-6">
+				<div class="about-counter-wrapper">
+					<div class="about-counter"><h2 class="counter"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></h2><span>k+</span><p>Chuyến hàng hoàn thành</p></div>
+					<div class="about-counter two"><h2 class="counter"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></h2><span>+</span><p>Năm kinh nghiệm</p></div>
+				</div>
+				<div class="about-item-box">
+					<?php foreach ( $about_items as $i => $item ) : ?>
+						<div class="single-about-box<?php echo $i ? ' two' : ''; ?> fade-in">
+							<div class="about-wrap">
+								<div class="about-icon"><img src="<?php echo vbn_img( 'main-home/' . ( $i ? 'why-choose-item-icon2.png' : 'why-choose-item-icon.png' ) ); ?>" alt=""></div>
+								<div class="title"><h2><?php echo esc_html( $item[0] ); ?></h2></div>
+							</div>
+							<div class="about-desc"><p><?php echo esc_html( $item[1] ); ?></p></div>
+						</div>
+					<?php endforeach; ?>
+					<div class="about-info-box fade-in">
+						<div class="about-btn"><a href="<?php echo esc_url( vbn_contact_url() ); ?>">Nhận báo giá<i class="fa-solid fa-arrow-right"></i></a></div>
+						<div class="about-call-info">
+							<h2 class="call-text">Hotline</h2>
+							<h3 class="call-number"><a href="<?php echo esc_url( vbn_tel() ); ?>"><?php echo esc_html( vbn_opt( 'phone' ) ); ?></a></h3>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<?php
+while ( have_posts() ) :
+	the_post();
+	if ( trim( get_the_content() ) ) :
+		?>
+		<div class="container vbn-page vbn-content"><?php the_content(); ?></div>
+		<?php
+	endif;
+endwhile;
+
+foreach ( array( 'process', 'marquee', 'team', 'testimonials', 'brands' ) as $about_part ) {
+	get_template_part( 'template-parts/home/' . $about_part );
+}
+get_footer();

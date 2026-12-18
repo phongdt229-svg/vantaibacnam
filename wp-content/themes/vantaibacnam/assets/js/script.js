@@ -1264,7 +1264,7 @@ window.addEventListener("load", () => {
 	const stickyBox = document.getElementById("sticky-box");
 
 	// Sticky right box
-	if (width >= 1200) {
+	if (width >= 1200 && stickyBox && container) {
 		ScrollTrigger.create({
 			trigger: stickyBox,
 			start: "top 9%",
