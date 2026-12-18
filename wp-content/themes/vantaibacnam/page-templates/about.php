@@ -22,8 +22,8 @@ $about_items = array_slice( vbn_lines( 'why_items', 2 ), 0, 2 );
 			</div>
 			<div class="col-lg-6">
 				<div class="about-counter-wrapper">
-					<div class="about-counter"><h2 class="counter"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></h2><span>k+</span><p>Chuyến hàng hoàn thành</p></div>
-					<div class="about-counter two"><h2 class="counter"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></h2><span>+</span><p>Năm kinh nghiệm</p></div>
+					<div class="about-counter"><div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></div><span>k+</span><p>Chuyến hàng hoàn thành</p></div>
+					<div class="about-counter two"><div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></div><span>+</span><p>Năm kinh nghiệm</p></div>
 				</div>
 				<div class="about-item-box">
 					<?php foreach ( $about_items as $i => $item ) : ?>
@@ -38,8 +38,8 @@ $about_items = array_slice( vbn_lines( 'why_items', 2 ), 0, 2 );
 					<div class="about-info-box fade-in">
 						<div class="about-btn"><a href="<?php echo esc_url( vbn_contact_url() ); ?>">Nhận báo giá<i class="fa-solid fa-arrow-right"></i></a></div>
 						<div class="about-call-info">
-							<h2 class="call-text">Hotline</h2>
-							<h3 class="call-number"><a href="<?php echo esc_url( vbn_tel() ); ?>"><?php echo esc_html( vbn_opt( 'phone' ) ); ?></a></h3>
+							<div class="call-text vbn-h2">Hotline</div>
+							<div class="call-number vbn-h3"><a href="<?php echo esc_url( vbn_tel() ); ?>"><?php echo esc_html( vbn_opt( 'phone' ) ); ?></a></div>
 						</div>
 					</div>
 				</div>

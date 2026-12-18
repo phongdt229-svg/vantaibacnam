@@ -17,7 +17,7 @@ $icons = array( 'why-choose-item-icon.png', 'why-choose-item-icon2.png', 'why-ch
 						<figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/why-choose-thumb.png' ); ?>" alt="Kho bãi vận tải Bắc Nam"></figure>
 						<div class="why-choose-counter">
 							<div class="icon"><i class="fa-solid fa-badge-check"></i></div>
-							<h2 class="counter"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></h2>
+							<div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></div>
 							<span>k</span>
 							<p>Chuyến hàng hoàn thành</p>
 						</div>

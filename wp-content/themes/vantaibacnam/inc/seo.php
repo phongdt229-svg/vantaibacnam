@@ -13,14 +13,92 @@ function vbn_has_seo_plugin() {
 	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' );
 }
 
+/**
+ * H1, title, description khai báo cho trang đang xem (Tùy biến → Chân trang & SEO).
+ *
+ * @param string $key h1, title hoặc description.
+ */
+function vbn_page_seo( $key ) {
+	static $current = null;
+	if ( null === $current ) {
+		$current = array();
+		if ( ! is_404() && ! is_search() && ! is_paged() && ! is_front_page() ) {
+			$path = trim( (string) $GLOBALS['wp']->request, '/' );
+			foreach ( vbn_lines( 'seo_pages', 4 ) as $row ) {
+				if ( '' !== $path && trim( $row[0], '/' ) === $path ) {
+					$current = array(
+						'h1'          => $row[1],
+						'title'       => $row[2],
+						'description' => $row[3],
+					);
+					break;
+				}
+			}
+		}
+	}
+	return isset( $current[ $key ] ) ? $current[ $key ] : '';
+}
+
 add_filter( 'pre_get_document_title', 'vbn_document_title' );
 function vbn_document_title( $title ) {
-	return is_front_page() && ! vbn_has_seo_plugin() && vbn_opt( 'seo_title' ) ? esc_html( vbn_opt( 'seo_title' ) ) : $title;
+	if ( vbn_has_seo_plugin() ) {
+		return $title;
+	}
+	$custom = is_front_page() ? vbn_opt( 'seo_title' ) : vbn_page_seo( 'title' );
+	return $custom ? esc_html( $custom ) : $title;
+}
+
+/** URL chuẩn của trang đang xem, gồm cả trang danh sách và phân trang. */
+function vbn_canonical() {
+	if ( is_front_page() ) {
+		return home_url( '/' );
+	}
+	if ( is_singular() ) {
+		return (string) wp_get_canonical_url();
+	}
+	if ( is_home() ) {
+		$url = vbn_blog_url();
+	} elseif ( is_post_type_archive() ) {
+		$url = get_post_type_archive_link( get_queried_object()->name );
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$url = get_term_link( get_queried_object() );
+	} else {
+		return '';
+	}
+	if ( ! $url || is_wp_error( $url ) ) {
+		return '';
+	}
+	$paged = (int) get_query_var( 'paged' );
+	return $paged > 1 ? user_trailingslashit( trailingslashit( $url ) . 'page/' . $paged ) : $url;
+}
+
+/** Trang mỏng, trùng nội dung: không đưa vào kết quả tìm kiếm. */
+add_filter( 'wp_robots', 'vbn_robots' );
+function vbn_robots( $robots ) {
+	if ( ! vbn_has_seo_plugin() && ( is_tag() || is_author() || is_date() ) ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+}
+
+add_filter( 'wp_sitemaps_add_provider', 'vbn_sitemap_provider', 10, 2 );
+function vbn_sitemap_provider( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}
+
+add_filter( 'wp_sitemaps_taxonomies', 'vbn_sitemap_taxonomies' );
+function vbn_sitemap_taxonomies( $taxonomies ) {
+	unset( $taxonomies['post_tag'] );
+	return $taxonomies;
 }
 
 function vbn_description() {
 	if ( is_front_page() ) {
 		return vbn_opt( 'seo_description' );
+	}
+	if ( vbn_page_seo( 'description' ) ) {
+		return vbn_page_seo( 'description' );
 	}
 	if ( is_singular() && ! post_password_required() ) {
 		$post = get_queried_object();
@@ -37,7 +115,7 @@ function vbn_description() {
 add_action( 'wp_head', 'vbn_head_meta', 5 );
 function vbn_head_meta() {
 	if ( ! has_site_icon() ) {
-		printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", vbn_img( 'favicon-vantaibacnam.svg' ) );
+		printf( '<link rel="icon" href="%s" type="image/png" sizes="96x96">' . "\n", vbn_img( 'favicon-vantaibacnam.png' ) );
 	}
 	echo '<meta name="theme-color" content="#0B4654">' . "\n";
 
@@ -47,9 +125,9 @@ function vbn_head_meta() {
 
 	$desc  = trim( vbn_description() );
 	$image = is_singular() && has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : VBN_URL . '/assets/images/main-home/banner-img.png';
-	$url   = is_singular() ? get_permalink() : '';
-	if ( is_front_page() ) {
-		$url = home_url( '/' );
+	$url   = vbn_canonical();
+	if ( $url && ! is_singular() ) { // Trang đơn đã có canonical của WordPress.
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
 	}
 
 	$og = array(
@@ -154,7 +232,7 @@ function vbn_schema_home( $home, $business ) {
 
 	$entity = $business + array(
 		'description' => vbn_opt( 'seo_description' ),
-		'logo'        => VBN_URL . '/assets/images/logo-vantaibacnam.svg',
+		'logo'        => VBN_URL . '/assets/images/logo-vantaibacnam.webp',
 		'image'       => VBN_URL . '/assets/images/main-home/banner-img.png',
 		'telephone'   => preg_replace( '/^0/', '+84', preg_replace( '/[^0-9+]/', '', vbn_opt( 'phone' ) ) ),
 		'email'       => vbn_opt( 'email' ),

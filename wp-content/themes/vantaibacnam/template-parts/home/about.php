@@ -24,7 +24,7 @@ $icons = array( 'about.png', 'about2.png', 'about3.png' );
 					</div>
 					<div class="autor-desc"><p>Nhân sự chuyên nghiệp</p></div>
 					<div class="about-counter">
-						<h2 class="counter"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></h2>
+						<div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></div>
 						<span>+</span>
 						<p>Năm kinh nghiệm</p>
 					</div>

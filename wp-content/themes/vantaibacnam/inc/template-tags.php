@@ -42,13 +42,20 @@ function vbn_thumb( $size, $fallback, $alt = null ) {
 }
 
 /** Logo: ưu tiên logo tải lên trong Tùy biến. */
-function vbn_logo( $white = false ) {
-	$id  = get_theme_mod( 'custom_logo' );
-	$src = ( $id && ! $white ) ? wp_get_attachment_image_url( $id, 'full' ) : '';
-	if ( ! $src ) {
-		$src = VBN_URL . '/assets/images/logo-vantaibacnam' . ( $white ? '-white' : '' ) . '.svg';
+function vbn_logo( $plate = false ) {
+	$image = wp_get_attachment_image_src( (int) get_theme_mod( 'custom_logo' ), 'full' );
+	if ( ! $image ) {
+		$image = array( VBN_URL . '/assets/images/logo-vantaibacnam.webp', 664, 152 );
 	}
-	printf( '<a href="%s"><img src="%s" alt="%s"></a>', esc_url( home_url( '/' ) ), esc_url( $src ), esc_attr( get_bloginfo( 'name' ) ) );
+	printf(
+		'<a class="vbn-logo%s" href="%s"><img src="%s" width="%d" height="%d" alt="%s"></a>',
+		$plate ? ' vbn-logo-plate' : '', // Thẻ nền trắng cho chỗ nền tối.
+		esc_url( home_url( '/' ) ),
+		esc_url( $image[0] ),
+		(int) $image[1],
+		(int) $image[2],
+		esc_attr( get_bloginfo( 'name' ) )
+	);
 }
 
 /** Mạng xã hội: chỉ hiện mục đã điền link. */
@@ -180,7 +187,7 @@ function vbn_breadcrumb() {
 	<div class="breadcumb-area">
 		<div class="container">
 			<div class="breadcumb-content text-center">
-				<div class="breadcumb-title"><h1><?php echo esc_html( vbn_page_title() ); ?></h1></div>
+				<div class="breadcumb-title"><h1><?php echo esc_html( vbn_page_seo( 'h1' ) ? vbn_page_seo( 'h1' ) : vbn_page_title() ); ?></h1></div>
 				<ul>
 					<?php foreach ( vbn_breadcrumb_items() as $label => $url ) : ?>
 						<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>

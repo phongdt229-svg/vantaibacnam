@@ -16,8 +16,8 @@ $hero_image = vbn_opt( 'hero_image' ) ? vbn_opt( 'hero_image' ) : VBN_URL . '/as
 					<div class="banner-info-box">
 						<div class="banner-btn"><a href="#bang-gia">Xem bảng giá<i class="fa-solid fa-arrow-right"></i></a></div>
 						<div class="banner-call-info">
-							<h2 class="call-text"><?php echo esc_html( vbn_opt( 'hero_hotline' ) ); ?></h2>
-							<h3 class="call-number"><a href="<?php echo esc_url( vbn_tel() ); ?>"><?php echo esc_html( vbn_opt( 'phone' ) ); ?></a></h3>
+							<div class="call-text vbn-h2"><?php echo esc_html( vbn_opt( 'hero_hotline' ) ); ?></div>
+							<div class="call-number vbn-h3"><a href="<?php echo esc_url( vbn_tel() ); ?>"><?php echo esc_html( vbn_opt( 'phone' ) ); ?></a></div>
 						</div>
 					</div>
 					<div class="banner-botton-since">

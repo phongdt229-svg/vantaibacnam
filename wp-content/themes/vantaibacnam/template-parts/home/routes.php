@@ -25,7 +25,7 @@ if ( ! $routes->have_posts() ) {
 						<div class="project-box<?php echo 2 === $number ? ' two' : ''; ?>">
 							<div class="project-icon"><span><i class="fa-solid fa-check"></i></span></div>
 							<div class="project-content">
-								<h2>TUYẾN</h2>
+								<div class="route-label vbn-h2">TUYẾN</div>
 								<h3 class="text-anime-3"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
 								<p><?php echo esc_html( get_the_excerpt() ); ?></p>
 							</div>

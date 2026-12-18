@@ -15,7 +15,7 @@ if ( ! $items ) {
 		<?php for ( $block = 0; $block < 2; $block++ ) : // Hai khối giống nhau để chạy liền mạch. ?>
 			<div class="marquee-block"<?php echo $block ? ' aria-hidden="true"' : ''; ?>>
 				<?php foreach ( $items as $i => $item ) : ?>
-					<h3><span><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/marque-icon' . ( $i % 5 ? $i % 5 + 1 : '' ) . '.png' ); ?>" alt=""></span><?php echo esc_html( $item[0] ); ?></h3>
+					<div class="marquee-item vbn-h3"><span><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/marque-icon' . ( $i % 5 ? $i % 5 + 1 : '' ) . '.png' ); ?>" alt=""></span><?php echo esc_html( $item[0] ); ?></div>
 				<?php endforeach; ?>
 			</div>
 		<?php endfor; ?>

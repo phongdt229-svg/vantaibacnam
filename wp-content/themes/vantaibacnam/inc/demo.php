@@ -31,13 +31,23 @@ function vbn_demo_page() {
 }
 
 /** Đoạn văn, tiêu đề (##) và danh sách (-) → khối Gutenberg. */
+function vbn_demo_inline( $text ) {
+	return preg_replace_callback(
+		'/\[([^\]]+)\]\((\/[^)\s]*)\)/',
+		function ( $m ) {
+			return '<a href="' . esc_url( home_url( $m[2] ) ) . '">' . $m[1] . '</a>';
+		},
+		esc_html( $text )
+	);
+}
+
 function vbn_demo_blocks( $text ) {
 	$out  = '';
 	$list = '';
 	foreach ( array_merge( explode( "\n", $text ), array( '' ) ) as $line ) {
 		$line = trim( $line );
 		if ( 0 === strpos( $line, '- ' ) ) {
-			$list .= '<!-- wp:list-item --><li>' . esc_html( substr( $line, 2 ) ) . '</li><!-- /wp:list-item -->';
+			$list .= '<!-- wp:list-item --><li>' . vbn_demo_inline( substr( $line, 2 ) ) . '</li><!-- /wp:list-item -->';
 			continue;
 		}
 		if ( $list ) {
@@ -47,7 +57,7 @@ function vbn_demo_blocks( $text ) {
 		if ( 0 === strpos( $line, '## ' ) ) {
 			$out .= '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( substr( $line, 3 ) ) . "</h2><!-- /wp:heading -->\n\n";
 		} elseif ( '' !== $line ) {
-			$out .= '<!-- wp:paragraph --><p>' . esc_html( $line ) . "</p><!-- /wp:paragraph -->\n\n";
+			$out .= '<!-- wp:paragraph --><p>' . vbn_demo_inline( $line ) . "</p><!-- /wp:paragraph -->\n\n";
 		}
 	}
 	return trim( $out );

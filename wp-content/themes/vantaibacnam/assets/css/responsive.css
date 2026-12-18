@@ -2736,7 +2736,7 @@
 .about-section-one .single-about-box .about-arrow {
     display: none;
 }
-.marquee-section-one .marquee .marquee-block h3 {
+.marquee-section-one .marquee .marquee-block .marquee-item {
     font-size: 25px;
 }
 .testimonial-section-one .single-testi-box .testi-desc p {

@@ -162,3 +162,25 @@ function vbn_archive_query( $query ) {
 		);
 	}
 }
+
+/** Ảnh thu nhỏ của PNG/JPG tải lên được tạo dưới dạng WebP cho nhẹ; ảnh gốc giữ nguyên. */
+add_filter( 'image_editor_output_format', 'vbn_webp_output' );
+function vbn_webp_output( $formats ) {
+	if ( wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+		$formats['image/png']  = 'image/webp';
+		$formats['image/jpeg'] = 'image/webp';
+	}
+	return $formats;
+}
+
+/** GD không ghi được WebP từ PNG dạng bảng màu (lỗi fatal): đổi sang true-color ngay khi nạp. */
+add_filter( 'wp_image_editors', 'vbn_image_editors' );
+function vbn_image_editors( $editors ) {
+	$index = array_search( 'WP_Image_Editor_GD', $editors, true );
+	if ( false === $index || ! class_exists( 'WP_Image_Editor_GD' ) ) {
+		return $editors;
+	}
+	require_once VBN_PATH . '/inc/class-vbn-image-editor-gd.php';
+	array_splice( $editors, $index, 0, array( 'VBN_Image_Editor_GD' ) );
+	return $editors;
+}

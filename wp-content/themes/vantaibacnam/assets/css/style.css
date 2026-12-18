@@ -5402,7 +5402,7 @@ Section Title
   top: 30px;
   right: 60px;
 }
-.about-section-one .about-autor-box .about-counter h2 {
+.about-section-one .about-autor-box .about-counter .counter {
   display: inline-block;
   color: var(--theme-color2);
   font-family: var(--title-font);
@@ -7021,7 +7021,7 @@ Section Title
   line-height: 60px;
   color: var(--theme-color-white);
 }
-.why-choose-section-one .why-choose-wrapper .why-choose-counter h2 {
+.why-choose-section-one .why-choose-wrapper .why-choose-counter .counter {
   display: inline-block;
   color: var(--theme-color-white);
   font-weight: 600;
@@ -7748,7 +7748,7 @@ Section Title
   border-radius: 50%;
   background: var(--theme-color2);
 }
-.project-section-one .project-box .project-box-item .project-thumb .project-box .project-content h2 {
+.project-section-one .project-box .project-box-item .project-thumb .project-box .project-content .route-label {
   display: inline-block;
   color: var(--heading-color);
   font-weight: 500;
@@ -9151,13 +9151,13 @@ Section Title
   -webkit-animation: scroll 30s linear infinite;
   animation: scroll 30s linear infinite;
 }
-.marquee-section-one .marquee .marquee-block h3 {
+.marquee-section-one .marquee .marquee-block .marquee-item {
   font-size: 36px;
   text-transform: uppercase;
   color: var(--theme-color-white);
   font-weight: 600;
 }
-.marquee-section-one .marquee .marquee-block h3 span {
+.marquee-section-one .marquee .marquee-block .marquee-item span {
   display: inline-block;
   margin: 0 40px 0 45px;
   transition: 0.5s;
