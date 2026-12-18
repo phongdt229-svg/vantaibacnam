@@ -19,6 +19,8 @@ function vbn_sections() {
 			'Thông tin liên hệ',
 			array(
 				'phone'     => array( 'Hotline', 'text', '0123 456 789' ),
+				'zalo'      => array( 'Zalo: số điện thoại hoặc link zalo.me (để trống = dùng số hotline)', 'text', '' ),
+				'show_float' => array( 'Hiện nút nổi Zalo và hotline', 'checkbox', '1' ),
 				'email'     => array( 'Email', 'email', 'lienhe@vantaibacnam.vn' ),
 				'address'   => array( 'Địa chỉ', 'text', 'Số 1 Đường ABC, Quận XYZ, Hà Nội' ),
 				'city'      => array( 'Tỉnh/Thành phố (dùng cho schema)', 'text', 'Hà Nội' ),
@@ -149,6 +151,15 @@ function vbn_br( $text ) {
 /** Link tel: từ số hiển thị. */
 function vbn_tel() {
 	return 'tel:' . preg_replace( '/[^0-9+]/', '', vbn_opt( 'phone' ) );
+}
+
+/** Link mở chat Zalo. */
+function vbn_zalo() {
+	$zalo = trim( vbn_opt( 'zalo' ) );
+	if ( preg_match( '#^(https?://)?((www\.|chat\.)?zalo\.me/.+)$#i', $zalo, $match ) ) {
+		return 'https://' . $match[2];
+	}
+	return 'https://zalo.me/' . preg_replace( '/\D/', '', $zalo ? $zalo : vbn_opt( 'phone' ) );
 }
 
 function vbn_sanitize_checkbox( $value ) {

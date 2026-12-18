@@ -1,0 +1,6 @@
+# Cấu hình và dữ liệu riêng của từng máy
+wp-config.php
+.env*
+*.log
+*.sql
+*.bak

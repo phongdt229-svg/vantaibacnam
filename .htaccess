@@ -1,3 +1,26 @@
+# BEGIN Bao mat Van Tai Bac Nam
+Options -Indexes
+<FilesMatch "(?i)^(wp-config.*|readme\.html|license\.txt|xmlrpc\.php|error_log|.*\.(log|sql|bak|old|orig|save|swp|ini|sh))$">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# File, thu muc an (.git, .env...), tru .well-known dung cho SSL
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+# Khong chay PHP trong thu muc tai len, khong goi thang file PHP cua theme va loi
+RewriteRule ^wp-content/uploads/.*\.(php[0-9]?|phtml|phar|pht)$ - [F,L,NC]
+RewriteRule ^wp-content/themes/.*\.php$ - [F,L,NC]
+RewriteRule ^wp-admin/(install\.php|includes/.*)$ - [F,L]
+RewriteRule ^wp-includes/[^/]+\.php$ - [F,L]
+</IfModule>
+# END Bao mat Van Tai Bac Nam
+
 
 # BEGIN WordPress
 # The directives (lines) between "BEGIN WordPress" and "END WordPress" are

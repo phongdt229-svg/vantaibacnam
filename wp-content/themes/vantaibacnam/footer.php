@@ -122,6 +122,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div class="scroll-to-top scroll-to-target" data-target="html" role="button" aria-label="Lên đầu trang"><span class="fa fa-angle-up"></span></div>
 </div>
+<?php get_template_part( 'template-parts/float-contact' ); ?>
 <?php wp_footer(); ?>
 </body>
 </html>
