@@ -230,4 +230,11 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 1199.98px) {
 	.main-header .header-lower .main-menu, .main-header .header-lower .menubars { display: none !important; }
 	.main-header .header-lower .main-box .nav-outer { width: auto; margin-left: auto; gap: 0; }
+	.main-header .mobile-nav-toggler { display: block; }
+	.sticky-header .main-menu { display: none; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+	.main-header.inner_page__header .header-lower .outer-box { padding-right: 20px; }
+	/* Mẫu chỉ tạo kiểu cho nút này tới 1024px. */
+	.main-header .mobile-nav-toggler { width: 40px; height: 40px; line-height: 40px; text-align: center; border-radius: 5px; background: var(--theme-color2); color: var(--theme-color-white); }
 }
