@@ -370,3 +370,18 @@ a[href^="tel:"] { white-space: nowrap; }
 .main-menu .navigation > li.menu-item-object-vbn_service > ul > li { break-inside: avoid; }
 .main-menu .navigation > li.menu-item-object-vbn_service > ul > li > a { margin: 0 24px; line-height: 1.4; }
 }
+
+/* ===== Slider đánh giá khách hàng: mỗi lần một đánh giá ===== */
+.vbn-testi-slider .vbn-scroller-track { scrollbar-width: none; padding: 0; }
+.testimonial-section-one .vbn-testi-slider .single-testi-box { flex: 0 0 100%; scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; }
+.testimonial-section-one .vbn-testi-slider .single-testi-box::before { display: none; }
+.testimonial-section-one .vbn-testi-slider .testi-autor-box { margin-top: auto; }
+.testimonial-section-one .vbn-scroller-nav button { background: transparent; border-color: rgba(255, 255, 255, .5); color: #fff; }
+.testimonial-section-one .vbn-scroller-nav button:hover:not(:disabled) { background: var(--theme-color2); border-color: var(--theme-color2); }
+@media (max-width: 991.98px) {
+.vbn-testi-slider { margin-bottom: 40px; }
+}
+@media (max-width: 575.98px) {
+.testimonial-section-one .vbn-testi-slider .single-testi-box { padding: 28px 22px; }
+}
+.testimonial-section-one .vbn-testi-slider .testi-desc, .testimonial-section-one .vbn-testi-slider .testi-desc p { background: none; box-shadow: none; }
