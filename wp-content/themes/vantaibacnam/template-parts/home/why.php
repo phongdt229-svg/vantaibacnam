@@ -17,9 +17,14 @@ $icons = array( 'why-choose-item-icon.png', 'why-choose-item-icon2.png', 'why-ch
 						<figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/why-choose-thumb.png' ); ?>" alt="Kho bãi vận tải Bắc Nam"></figure>
 						<div class="why-choose-counter">
 							<div class="icon"><i class="fa-solid fa-circle-check"></i></div>
-							<div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></div>
-							<span>k</span>
-							<p>Chuyến hàng hoàn thành</p>
+							<?php if ( vbn_opt( 'stat_trips' ) ) : ?>
+								<div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></div>
+								<span>k</span>
+								<p>Chuyến hàng hoàn thành</p>
+							<?php else : ?>
+								<div class="counter vbn-h2">3</div>
+								<p>Kho bãi Bắc – Trung – Nam</p>
+							<?php endif; ?>
 						</div>
 					</div>
 				</div>
@@ -31,7 +36,7 @@ $icons = array( 'why-choose-item-icon.png', 'why-choose-item-icon2.png', 'why-ch
 						<div class="single-choose-box fade-in">
 							<div class="choose-wrap">
 								<div class="choose-icon<?php echo 1 === $i ? ' active' : ''; ?>"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/' . $icons[ $i ] ); ?>" alt=""></div>
-								<div class="title"><h2><?php echo esc_html( $item[0] ); ?></h2></div>
+								<div class="title"><h3><?php echo esc_html( $item[0] ); ?></h3></div>
 							</div>
 							<div class="choose-desc"><p><?php echo esc_html( $item[1] ); ?></p></div>
 						</div>

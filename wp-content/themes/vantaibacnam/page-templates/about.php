@@ -22,9 +22,15 @@ $about_items = array_slice( vbn_lines( 'why_items', 2 ), 0, 2 );
 			</div>
 			<div class="col-lg-6">
 				<div class="about-counter-wrapper">
-					<div class="about-counter"><div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></div><span>k+</span><p>Chuyến hàng hoàn thành</p></div>
+					<?php if ( vbn_opt( 'stat_trips' ) ) : ?>
+						<div class="about-counter"><div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_trips' ) ); ?></div><span>k+</span><p>Chuyến hàng hoàn thành</p></div>
+					<?php else : ?>
+						<div class="about-counter"><div class="counter vbn-h2">3</div><p>Kho bãi: TP.HCM, Đà Nẵng, Hà Nội</p></div>
+					<?php endif; ?>
 					<?php if ( vbn_opt( 'stat_years' ) ) : ?>
 						<div class="about-counter two"><div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></div><span>+</span><p>Năm kinh nghiệm</p></div>
+					<?php else : ?>
+						<div class="about-counter two"><div class="counter vbn-h2">30</div><span>tấn</span><p>Xe tải từ 1 đến 30 tấn</p></div>
 					<?php endif; ?>
 				</div>
 				<div class="about-item-box">

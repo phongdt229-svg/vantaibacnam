@@ -26,6 +26,7 @@ $route_fields = vbn_meta_fields()['vbn_route'];
 					<article id="post-<?php the_ID(); ?>" <?php post_class( 'project-details-content' ); ?>>
 						<div class="vbn-content"><?php the_content(); ?></div>
 						<?php get_template_part( 'template-parts/page-links' ); ?>
+						<?php vbn_home_link(); ?>
 						<p class="vbn-updated">Cập nhật: <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date( 'd/m/Y' ) ); ?></time></p>
 						<p><a class="vbn-btn" href="<?php echo esc_url( home_url( '/#bang-gia' ) ); ?>">Xem bảng giá cước<i class="fa-solid fa-arrow-right"></i></a></p>
 					</article>

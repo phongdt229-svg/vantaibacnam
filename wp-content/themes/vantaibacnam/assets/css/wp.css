@@ -333,3 +333,8 @@ a[href^="tel:"] { white-space: nowrap; }
 }
 
 .vbn-updated { font-size: 14px; color: #5a6b67; }
+
+/* Mẫu gốc hạ icon xuống 400: bộ Font Awesome Regular miễn phí không có mũi tên nên hiện ô vuông. */
+.page-wrapper i.fa-solid, .page-wrapper .nice-select::after { font-weight: 900 !important; }
+
+.vbn-home-link a { color: var(--theme-color1); font-weight: 600; text-decoration: underline; }

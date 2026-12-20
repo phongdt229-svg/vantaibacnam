@@ -16,7 +16,7 @@ $classes = array( 'first before-transprent after-transprent', 'after-transprent'
 				<div class="col-xl-4 col-lg-6 col-md-6">
 					<div class="working-process-box <?php echo esc_attr( $classes[ $i ] ); ?> fade-in">
 						<div class="process-icon"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/' . $icons[ $i ] ); ?>" alt=""></div>
-						<div class="process-content"><h2><?php echo esc_html( $step[0] ); ?></h2><p><?php echo esc_html( $step[1] ); ?></p></div>
+						<div class="process-content"><h3><?php echo esc_html( $step[0] ); ?></h3><p><?php echo esc_html( $step[1] ); ?></p></div>
 					</div>
 				</div>
 			<?php endforeach; ?>

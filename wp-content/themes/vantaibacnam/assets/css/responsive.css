@@ -3995,7 +3995,8 @@
 .services-section-one {
     padding: 120px 10px 100px 10px;
 }
-.work-process-section-one .working-process-box .process-content h2 {
+.work-process-section-one .working-process-box .process-content h2,
+.work-process-section-one .working-process-box .process-content h3 {
     font-size: 25px;
 }
 .team-section-one {

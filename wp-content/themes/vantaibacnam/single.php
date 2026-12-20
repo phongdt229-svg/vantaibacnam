@@ -36,6 +36,7 @@ vbn_breadcrumb();
 							</div>
 							<div class="vbn-content"><?php the_content(); ?></div>
 							<?php get_template_part( 'template-parts/page-links' ); ?>
+							<?php vbn_home_link(); ?>
 						</div>
 						<div class="blog-details-socila-box">
 							<div class="row align-items-center">

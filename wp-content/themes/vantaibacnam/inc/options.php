@@ -65,8 +65,8 @@ function vbn_sections() {
 				'about_boxes'    => array( '3 ô dưới phần giới thiệu, mỗi dòng một ô', 'lines', "Thuê xe tải nguyên chuyến\nGửi hàng ghép hàng lẻ Bắc Nam\nVận chuyển hàng đông lạnh" ),
 				'stat_staff'     => array( 'Số nhân sự', 'number', '25' ),
 				'stat_years'     => array( 'Số năm kinh nghiệm (để trống = ẩn)', 'number', '' ),
-				'stat_trips'     => array( 'Số chuyến hoàn thành (nghìn)', 'number', '10' ),
-				'stat_customers' => array( 'Số khách hàng (nghìn)', 'number', '5' ),
+				'stat_trips'     => array( 'Số chuyến hoàn thành (nghìn; để trống = hiện số kho bãi)', 'number', '' ),
+				'stat_customers' => array( 'Số khách hàng (nghìn; để trống = hiện cam kết hợp đồng, VAT)', 'number', '' ),
 			),
 		),
 		'why'     => array(
@@ -106,7 +106,7 @@ function vbn_sections() {
 				'footer_cta'      => array( 'Lời kêu gọi (mỗi dòng một hàng)', 'textarea', "Cần gửi hàng Bắc Nam?\nGọi ngay để nhận báo giá\nnhanh và tốt nhất" ),
 				'footer_desc'     => array( 'Mô tả chân trang', 'textarea', 'Vận Tải Bắc Nam – dịch vụ vận chuyển hàng hóa tuyến Bắc Nam uy tín, nhanh chóng, giá cạnh tranh.' ),
 				'seo_title'       => array( 'Title trang chủ', 'text', 'Vận Tải Bắc Nam – Chành Xe Gửi Hàng Sài Gòn Hà Nội Giá Rẻ' ),
-				'seo_description' => array( 'Meta description trang chủ', 'textarea', 'Chành xe vận chuyển hàng hóa Bắc Nam uy tín: gửi hàng ghép, hàng lẻ, thuê xe tải nguyên chuyến Sài Gòn – Đà Nẵng – Hà Nội. Có hợp đồng, hóa đơn VAT.' ),
+				'seo_description' => array( 'Meta description trang chủ', 'textarea', 'Vận tải Bắc Nam: chành xe gửi hàng ghép, hàng lẻ, thuê xe nguyên chuyến Sài Gòn – Đà Nẵng – Hà Nội. Có hợp đồng, hóa đơn VAT. Nhận báo giá ngay.' ),
 				'seo_pages'       => array(
 					'SEO trang con, mỗi dòng: đường dẫn | tiêu đề H1 | title | meta description (ô trống = tự động)',
 					'lines',

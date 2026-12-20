@@ -266,3 +266,11 @@ function vbn_comment( $comment, $args, $depth ) {
 		</div>
 	<?php
 }
+
+/** Liên kết nội bộ từ bài, dịch vụ, tuyến về trang chủ. */
+function vbn_home_link() {
+	printf(
+		'<p class="vbn-home-link">Xem thêm dịch vụ <a href="%s">vận tải Bắc Nam</a>: bảng giá cước, các tuyến và câu hỏi thường gặp.</p>',
+		esc_url( home_url( '/' ) )
+	);
+}

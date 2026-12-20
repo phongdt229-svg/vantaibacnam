@@ -7145,7 +7145,8 @@ Section Title
   background-color: var(--theme-color7);
   transition: all 300ms ease;
 }
-.why-choose-section-one .why-choose-box .single-choose-box .title h2 {
+.why-choose-section-one .why-choose-box .single-choose-box .title h2,
+.why-choose-section-one .why-choose-box .single-choose-box .title h3 {
   color: var(--theme-color-white);
   font-weight: 500;
   font-size: 24px;
@@ -8509,7 +8510,8 @@ Section Title
 .work-process-section-one .working-process-box:hover .process-icon > img {
   filter: brightness(0) invert(1);
 }
-.work-process-section-one .working-process-box .process-content h2 {
+.work-process-section-one .working-process-box .process-content h2,
+.work-process-section-one .working-process-box .process-content h3 {
   color: var(--theme-color-white);
   font-weight: 600;
   font-size: 32px;

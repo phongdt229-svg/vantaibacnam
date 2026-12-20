@@ -18,12 +18,17 @@ vbn_breadcrumb();
 			<div class="contact-thumb">
 				<figure class="reveal"><img src="<?php echo vbn_img( 'home2-classic/contact-thumb.png' ); ?>" alt="Tư vấn vận chuyển hàng Bắc Nam"></figure>
 				<div class="contact-autor-info">
-					<div class="autor-img-box">
-						<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor1.png' ); ?>" alt=""></div>
-						<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor2.png' ); ?>" alt=""></div>
-						<div class="autor-number"><?php echo esc_html( vbn_opt( 'stat_customers' ) ); ?>k+</div>
-					</div>
-					<p class="autor-desc">Khách hàng tin tưởng</p>
+					<?php if ( vbn_opt( 'stat_customers' ) ) : ?>
+						<div class="autor-img-box">
+							<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor1.png' ); ?>" alt=""></div>
+							<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor2.png' ); ?>" alt=""></div>
+							<div class="autor-number"><?php echo esc_html( vbn_opt( 'stat_customers' ) ); ?>k+</div>
+						</div>
+						<p class="autor-desc">Khách hàng tin tưởng</p>
+					<?php else : ?>
+						<div class="autor-img-box"><div class="autor-number">VAT</div></div>
+						<p class="autor-desc">Có hợp đồng, hóa đơn VAT</p>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
