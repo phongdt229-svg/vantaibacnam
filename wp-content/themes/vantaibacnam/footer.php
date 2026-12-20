@@ -8,6 +8,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+// Khối tin tức trên chân trang. Trang chủ đã có sẵn; trang tin, chuyên mục, tìm kiếm thì không lặp lại.
+if ( ! is_front_page() && ! is_home() && ! is_search() && ! is_404() && ( ! is_archive() || is_post_type_archive() ) ) {
+	get_template_part( 'template-parts/home/blog' );
+}
 ?>
 	</main>
 

@@ -338,3 +338,26 @@ a[href^="tel:"] { white-space: nowrap; }
 .page-wrapper i.fa-solid, .page-wrapper .nice-select::after { font-weight: 900 !important; }
 
 .vbn-home-link a { color: var(--theme-color1); font-weight: 600; text-decoration: underline; }
+
+/* ===== Khối tin tức: 1 bài lớn bên trái, 3 bài ngang bên phải ===== */
+.latest-blog-section-one { padding-bottom: 80px; }
+.latest-blog-section-one .single-blog-box .blog-thumb img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.latest-blog-section-one .blog-single-box { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e3e9e7; }
+.latest-blog-section-one .blog-single-box:last-child { border-bottom: 0; }
+.latest-blog-section-one .blog-single-box .blog-thumb { flex: 0 0 220px; border-radius: 16px; overflow: hidden; }
+.latest-blog-section-one .blog-single-box .blog-thumb img { display: block; width: 100%; height: 160px; object-fit: cover; }
+.latest-blog-section-one .blog-single-box .blog-content { min-width: 0; }
+.latest-blog-section-one .blog-single-box .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.latest-blog-section-one .blog-single-box .blog-meta a { padding: 2px 14px; border-radius: 30px; background: var(--theme-color2); color: #fff; font-size: 13px; }
+.latest-blog-section-one .blog-single-box .blog-meta p { margin: 0; font-size: 14px; color: #5a6b67; }
+.latest-blog-section-one .blog-single-box .blog-title { margin: 10px 0; font-size: 20px; line-height: 28px; }
+.latest-blog-section-one .blog-single-box .blog-title a { color: var(--heading-color); }
+.latest-blog-section-one .blog-single-box .blog-title a:hover { color: var(--theme-color2); }
+.latest-blog-section-one .blog-single-box .blog-btn a { color: var(--heading-color); font-weight: 600; font-size: 15px; }
+.latest-blog-section-one .blog-single-box .blog-btn i { margin-left: 8px; }
+@media (max-width: 575.98px) {
+.latest-blog-section-one .blog-single-box { gap: 14px; align-items: flex-start; }
+.latest-blog-section-one .blog-single-box .blog-thumb { flex-basis: 100px; }
+.latest-blog-section-one .blog-single-box .blog-thumb img { height: 90px; }
+.latest-blog-section-one .blog-single-box .blog-title { margin: 6px 0; font-size: 16px; line-height: 23px; }
+}

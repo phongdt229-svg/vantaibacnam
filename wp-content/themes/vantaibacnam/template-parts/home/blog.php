@@ -10,6 +10,7 @@ $news = new WP_Query(
 		'posts_per_page'      => 4,
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
+		'post__not_in'        => is_singular( 'post' ) ? array( get_queried_object_id() ) : array(),
 	)
 );
 if ( ! $news->have_posts() ) {
