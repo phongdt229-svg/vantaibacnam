@@ -23,11 +23,13 @@ $icons = array( 'about.png', 'about2.png', 'about3.png' );
 						<div class="autor-number">+<?php echo esc_html( vbn_opt( 'stat_staff' ) ); ?></div>
 					</div>
 					<div class="autor-desc"><p>Nhân sự chuyên nghiệp</p></div>
-					<div class="about-counter">
-						<div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></div>
-						<span>+</span>
-						<p>Năm kinh nghiệm</p>
-					</div>
+					<?php if ( vbn_opt( 'stat_years' ) ) : ?>
+						<div class="about-counter">
+							<div class="counter vbn-h2"><?php echo esc_html( vbn_opt( 'stat_years' ) ); ?></div>
+							<span>+</span>
+							<p>Năm kinh nghiệm</p>
+						</div>
+					<?php endif; ?>
 					<div class="about-arrow"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-arrow-icon.png' ); ?>" alt=""></div>
 				</div>
 			</div>
