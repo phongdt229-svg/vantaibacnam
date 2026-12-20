@@ -363,3 +363,10 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 991.98px) { .vbn-news-card { flex-basis: calc((100% - 24px) / 2); } }
 @media (max-width: 575.98px) { .vbn-news-card { flex-basis: 85%; } .vbn-scroller-track { gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .vbn-scroller-track { scroll-behavior: auto; } .vbn-news-thumb img { transition: none; } }
+
+/* Menu Dịch vụ trên máy tính: 2 cột cho ngắn. Menu di động giữ 1 cột. */
+@media (min-width: 992px) {
+.main-menu .navigation > li.menu-item-object-vbn_service > ul { width: 560px; left: -180px; column-count: 2; column-gap: 0; padding-bottom: 6px; }
+.main-menu .navigation > li.menu-item-object-vbn_service > ul > li { break-inside: avoid; }
+.main-menu .navigation > li.menu-item-object-vbn_service > ul > li > a { margin: 0 24px; line-height: 1.4; }
+}
