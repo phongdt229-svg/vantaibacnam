@@ -45,6 +45,9 @@ function vbn_document_title( $title ) {
 		return $title;
 	}
 	$custom = is_front_page() ? vbn_opt( 'seo_title' ) : vbn_page_seo( 'title' );
+	if ( ! $custom && is_singular( 'post' ) && mb_strlen( single_post_title( '', false ) . get_bloginfo( 'name' ) ) > 57 ) {
+		$custom = single_post_title( '', false );
+	}
 	return $custom ? esc_html( $custom ) : $title;
 }
 
