@@ -159,18 +159,14 @@ function vbn_head_meta() {
 
 function vbn_schema() {
 	$home     = home_url( '/' );
-	$business = array(
-		'@type' => 'LocalBusiness',
-		'@id'   => $home . '#business',
-		'name'  => get_bloginfo( 'name' ),
-		'url'   => $home,
-	);
+	$business = vbn_schema_business();
+	$ref      = array( '@id' => $business['@id'] );
 
 	if ( is_front_page() ) {
 		return vbn_schema_home( $home, $business );
 	}
 
-	$graph    = array();
+	$graph    = array( $business );
 	$list     = array();
 	$position = 1;
 	foreach ( vbn_breadcrumb_items() as $label => $url ) {
@@ -197,8 +193,8 @@ function vbn_schema() {
 			'headline'         => vbn_page_title(),
 			'datePublished'    => get_the_date( 'c' ),
 			'dateModified'     => get_the_modified_date( 'c' ),
-			'author'           => $business,
-			'publisher'        => $business,
+			'author'           => $ref,
+			'publisher'        => $ref,
 			'image'            => has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : VBN_URL . '/assets/images/main-home/banner-img.png',
 			'mainEntityOfPage' => get_permalink(),
 		);
@@ -208,7 +204,27 @@ function vbn_schema() {
 			'name'        => vbn_page_title(),
 			'description' => vbn_description(),
 			'areaServed'  => 'Việt Nam',
-			'provider'    => $business,
+			'provider'    => $ref,
+		);
+	} elseif ( is_singular( 'vbn_route' ) ) {
+		$areas   = array_values( array_filter( array( get_post_meta( get_the_ID(), 'vbn_from', true ), get_post_meta( get_the_ID(), 'vbn_to', true ) ) ) );
+		$graph[] = array(
+			'@type'       => 'Service',
+			'name'        => vbn_page_title(),
+			'serviceType' => 'Vận chuyển hàng hóa',
+			'description' => vbn_description(),
+			'areaServed'  => $areas ? $areas : 'Việt Nam',
+			'provider'    => $ref,
+		);
+	}
+	if ( is_singular() ) {
+		$graph[] = array(
+			'@type'        => 'WebPage',
+			'url'          => get_permalink(),
+			'name'         => vbn_page_title(),
+			'inLanguage'   => 'vi-VN',
+			'dateModified' => get_the_modified_date( 'c' ),
+			'about'        => $ref,
 		);
 	}
 	return $graph;
@@ -230,26 +246,18 @@ function vbn_schema_home( $home, $business ) {
 		);
 	}
 
-	$entity = $business + array(
-		'description' => vbn_opt( 'seo_description' ),
-		'logo'        => VBN_URL . '/assets/images/logo-vantaibacnam.webp',
-		'image'       => VBN_URL . '/assets/images/main-home/banner-img.png',
-		'telephone'   => preg_replace( '/^0/', '+84', preg_replace( '/[^0-9+]/', '', vbn_opt( 'phone' ) ) ),
-		'email'       => vbn_opt( 'email' ),
-		'address'     => array(
-			'@type'           => 'PostalAddress',
-			'streetAddress'   => vbn_opt( 'address' ),
-			'addressRegion'  => vbn_opt( 'city' ),
-			'addressCountry'  => 'VN',
-		),
-		'areaServed'  => 'Việt Nam',
-	);
+	$entity = $business;
 	if ( $offers ) {
 		$entity['hasOfferCatalog'] = array(
 			'@type'           => 'OfferCatalog',
 			'name'            => 'Dịch vụ vận tải Bắc Nam',
 			'itemListElement' => $offers,
 		);
+	}
+
+	$prices = vbn_schema_prices( $business['@id'] );
+	if ( $prices ) {
+		$entity['hasOfferCatalog'] = isset( $entity['hasOfferCatalog'] ) ? array( $entity['hasOfferCatalog'], $prices ) : $prices;
 	}
 
 	$graph = array(
@@ -265,7 +273,7 @@ function vbn_schema_home( $home, $business ) {
 	);
 
 	$questions = array();
-	foreach ( vbn_lines( 'faq_items', 2 ) as $faq ) {
+	foreach ( vbn_faqs() as $faq ) {
 		$questions[] = array(
 			'@type'          => 'Question',
 			'name'           => $faq[0],

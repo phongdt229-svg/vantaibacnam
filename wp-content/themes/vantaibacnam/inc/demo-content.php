@@ -58,6 +58,59 @@ return array(
 			'title' => 'Liên hệ',
 			'meta'  => array( '_wp_page_template' => 'page-templates/contact.php' ),
 		),
+		array(
+			'slug'    => 'chinh-sach-bao-mat',
+			'title'   => 'Chính sách bảo mật',
+			'content' => "Chính sách này cho biết Vận Tải Bắc Nam thu thập thông tin gì khi bạn dùng website, dùng để làm gì và bạn có những quyền gì. Chúng tôi xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và các văn bản liên quan.
+## Thông tin chúng tôi thu thập
+- Thông tin bạn gửi qua biểu mẫu báo giá: họ tên, số điện thoại, email (nếu có), dịch vụ quan tâm và nội dung mô tả hàng hóa, điểm đi, điểm đến.
+- Địa chỉ IP, dùng để hạn chế gửi biểu mẫu tự động và bảo vệ website. Máy chủ có thể ghi địa chỉ IP, loại trình duyệt và thời điểm truy cập vào nhật ký hệ thống.
+- Thông tin bạn cung cấp khi gọi điện, nhắn Zalo, gửi email hoặc ký hợp đồng vận chuyển.
+## Mục đích sử dụng
+- Liên hệ lại, tư vấn và báo giá.
+- Thực hiện đơn vận chuyển, lập hợp đồng, hóa đơn và giải quyết khiếu nại.
+- Phòng chống thư rác, truy cập trái phép và thực hiện nghĩa vụ theo pháp luật.
+Khi gửi biểu mẫu, bạn đồng ý để chúng tôi dùng thông tin cho các mục đích trên. Chúng tôi không bán dữ liệu cá nhân của bạn.
+## Chia sẻ thông tin
+Thông tin chỉ được chia sẻ trong các trường hợp sau:
+- Cho nhân viên, lái xe và đơn vị phối hợp vận chuyển, ở mức cần thiết để giao nhận hàng.
+- Cho nhà cung cấp dịch vụ máy chủ và email phục vụ website.
+- Cho cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu.
+## Cookie và dịch vụ của bên thứ ba
+Website không đặt cookie theo dõi hay quảng cáo đối với khách truy cập. Phông chữ được tải từ Google Fonts, nên Google nhận được địa chỉ IP của bạn khi trang tải. Khi bạn bấm vào liên kết Zalo, Facebook hoặc trang ngoài khác, chính sách của bên đó sẽ được áp dụng.
+## Lưu trữ và bảo vệ
+Chúng tôi lưu thông tin trong thời gian cần thiết để phục vụ các mục đích nêu trên và theo thời hạn pháp luật quy định, sau đó xóa. Quyền truy cập được giới hạn cho người có nhiệm vụ. Không có hệ thống nào an toàn tuyệt đối, khi xảy ra sự cố chúng tôi sẽ xử lý và thông báo theo quy định.
+## Quyền của bạn
+Bạn có quyền được biết, đồng ý hoặc rút lại đồng ý, xem, chỉnh sửa, yêu cầu cung cấp, xóa, hạn chế hoặc phản đối việc xử lý dữ liệu của mình, và khiếu nại theo quy định pháp luật.
+## Liên hệ
+Để thực hiện các quyền trên, liên hệ hotline " . vbn_opt( 'phone' ) . ", email " . vbn_opt( 'email' ) . " hoặc địa chỉ " . vbn_opt( 'address' ) . ". Khi chính sách thay đổi, bản mới được đăng tại trang này.",
+		),
+		array(
+			'slug'    => 'dieu-khoan-dich-vu',
+			'title'   => 'Điều khoản dịch vụ',
+			'content' => "Điều khoản này áp dụng khi bạn dùng website và dịch vụ vận chuyển của Vận Tải Bắc Nam. Nếu hợp đồng hoặc báo giá đã xác nhận có nội dung khác, hợp đồng hoặc báo giá đó được ưu tiên.
+## Báo giá và đặt dịch vụ
+- Giá và thời gian vận chuyển đăng trên website là để tham khảo.
+- Giá chính thức theo báo giá cho từng lô hàng. Giá chưa gồm VAT, phí bốc xếp và bảo hiểm hàng hóa, trừ khi báo giá ghi khác.
+- Gửi biểu mẫu báo giá chưa phải là đặt dịch vụ. Đơn hàng được xác lập khi hai bên xác nhận.
+## Trách nhiệm của khách hàng
+- Khai đúng loại hàng, số lượng, trọng lượng, kích thước, giá trị và đặc tính cần lưu ý.
+- Chuẩn bị đầy đủ chứng từ về nguồn gốc và lưu thông hàng hóa.
+- Đóng gói phù hợp, trừ khi đã thuê chúng tôi đóng gói.
+- Thanh toán đúng số tiền và thời hạn đã thỏa thuận.
+## Hàng hóa không nhận vận chuyển
+- Hàng cấm, hàng nhập lậu, hàng không rõ nguồn gốc.
+- Vũ khí, chất nổ, chất ma túy và các hàng nguy hiểm khi không có giấy phép theo quy định.
+Chúng tôi có quyền kiểm tra hàng và từ chối nhận nếu hàng không đúng khai báo.
+## Giao nhận và thời gian vận chuyển
+Thời gian vận chuyển là dự kiến, có thể thay đổi do thời tiết, giao thông, yêu cầu kiểm tra của cơ quan chức năng hoặc sự kiện bất khả kháng. Chúng tôi sẽ thông báo khi có chậm trễ. Người nhận kiểm tra tình trạng và số lượng hàng khi nhận, ghi rõ vào biên bản nếu có hư hỏng hoặc thiếu hụt.
+## Bồi thường và khiếu nại
+Trách nhiệm bồi thường khi hàng mất mát, hư hỏng được thực hiện theo hợp đồng vận chuyển và quy định pháp luật. Với hàng giá trị cao, nên mua bảo hiểm hàng hóa. Khiếu nại cần gửi sớm, kèm chứng từ, biên bản giao nhận và hình ảnh, trong thời hạn ghi tại hợp đồng hoặc theo pháp luật.
+## Sử dụng website
+Nội dung, hình ảnh và biểu trưng trên website không được sao chép cho mục đích thương mại khi chưa được đồng ý. Không được gửi thông tin giả, thư rác hoặc can thiệp vào hoạt động của website. Cách xử lý dữ liệu cá nhân được nêu tại [Chính sách bảo mật](/chinh-sach-bao-mat/).
+## Luật áp dụng và liên hệ
+Điều khoản này theo pháp luật Việt Nam. Tranh chấp được ưu tiên giải quyết bằng thương lượng, nếu không thành thì đưa ra tòa án có thẩm quyền. Mọi thắc mắc xin liên hệ hotline " . vbn_opt( 'phone' ) . " hoặc email " . vbn_opt( 'email' ) . ".",
+		),
 	),
 
 	'vbn_service'     => array(

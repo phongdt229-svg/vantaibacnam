@@ -19,6 +19,7 @@ require VBN_PATH . '/inc/post-types.php';
 require VBN_PATH . '/inc/template-tags.php';
 require VBN_PATH . '/inc/contact.php';
 require VBN_PATH . '/inc/seo.php';
+require VBN_PATH . '/inc/geo.php';
 require VBN_PATH . '/inc/lockdown.php';
 require VBN_PATH . '/inc/login-url.php';
 require VBN_PATH . '/inc/security.php';

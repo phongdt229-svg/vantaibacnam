@@ -170,6 +170,11 @@ function vbn_demo_import() {
 		update_option( 'page_for_posts', $ids['tin-tuc'] );
 	}
 
+	// Thay trang nháp "Privacy Policy" của WordPress, không đổi nếu đã chọn một trang đang đăng.
+	if ( ! get_privacy_policy_url() ) {
+		update_option( 'wp_page_for_privacy_policy', $ids['chinh-sach-bao-mat'] );
+	}
+
 	vbn_demo_menus( $ids );
 	flush_rewrite_rules();
 	return $created;

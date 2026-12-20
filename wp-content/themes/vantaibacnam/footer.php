@@ -109,6 +109,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 										<?php if ( get_privacy_policy_url() ) : ?>
 											<li><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>">Chính sách bảo mật</a></li>
 										<?php endif; ?>
+										<?php $terms = get_page_by_path( 'dieu-khoan-dich-vu' ); ?>
+										<?php if ( $terms && 'publish' === $terms->post_status ) : ?>
+											<li><a href="<?php echo esc_url( get_permalink( $terms ) ); ?>">Điều khoản dịch vụ</a></li>
+										<?php endif; ?>
 										<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>">Câu hỏi thường gặp</a></li>
 									</ul>
 								<?php endif; ?>

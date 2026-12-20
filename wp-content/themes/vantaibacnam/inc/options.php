@@ -94,9 +94,9 @@ function vbn_sections() {
 			array(
 				'faq_title' => array( 'Tiêu đề', 'text', 'Câu hỏi thường gặp khi gửi hàng Bắc Nam' ),
 				'faq_items' => array(
-					'Mỗi dòng: Câu hỏi | Trả lời',
+					'Mỗi dòng: Câu hỏi | Trả lời | đường dẫn xem thêm | tên link (2 cột cuối có thể bỏ). Gõ {hotline} để chèn số hotline',
 					'lines',
-					"Gửi hàng từ Sài Gòn ra Hà Nội mất bao lâu? | Gửi hàng từ Sài Gòn (TP.HCM) ra Hà Nội bằng đường bộ thường mất khoảng 2–3 ngày, bằng đường sắt khoảng 3–4 ngày. Thời gian thực tế phụ thuộc hình thức gửi (ghép hay nguyên chuyến), loại hàng và lịch xuất xe. Vận Tải Bắc Nam báo trước thời gian giao dự kiến khi nhận hàng.\nCước vận chuyển Bắc Nam tính theo kg hay theo khối (m³)? | Hàng nặng, nhỏ gọn được tính cước theo kg hoặc tấn; hàng nhẹ nhưng cồng kềnh (thùng xốp, bông cách nhiệt, nội thất…) được tính theo khối (m³). Nhà xe so sánh trọng lượng thực và trọng lượng quy đổi theo thể tích, sau đó áp dụng cách tính phù hợp. Liên hệ hotline để được báo giá chính xác.\nNên gửi hàng ghép hay thuê xe tải nguyên chuyến Bắc Nam? | Nếu hàng chưa đủ một xe (vài trăm kg đến vài tấn), gửi hàng ghép giúp tiết kiệm chi phí. Nếu hàng đủ tải, cần giao gấp, hàng giá trị cao hoặc cần giao thẳng tới kho, nên thuê xe tải nguyên chuyến (xe 5 tấn, 8 tấn, 15 tấn hoặc đầu kéo container).\nGửi hàng Bắc Nam cần những giấy tờ gì? | Người gửi cần cung cấp thông tin liên hệ, giấy tờ tùy thân và chứng từ chứng minh nguồn gốc hàng hóa như hóa đơn, phiếu xuất kho hoặc hợp đồng mua bán. Với hàng số lượng lớn của doanh nghiệp, nên có hóa đơn GTGT đi kèm để tránh bị xử phạt khi lưu thông trên đường.\nVận Tải Bắc Nam có ký hợp đồng và xuất hóa đơn VAT không? | Có. Vận Tải Bắc Nam ký hợp đồng vận chuyển hoặc hợp đồng nguyên tắc với khách hàng doanh nghiệp, xuất hóa đơn VAT đầy đủ và ghi rõ trách nhiệm bồi thường nếu hàng hóa bị mất mát, hư hỏng trong quá trình vận chuyển.\nGửi xe máy Bắc Nam cần chuẩn bị gì? | Khi gửi xe máy Bắc Nam, bạn nên xả bớt xăng, tháo gương và phụ kiện dễ gãy, chuẩn bị giấy đăng ký xe và giấy tờ tùy thân. Xe được bọc lót bằng mút xốp, màng PE và cố định chắc chắn trên xe tải để tránh trầy xước trong suốt hành trình.",
+					"Cước gửi hàng Sài Gòn – Hà Nội bao nhiêu tiền 1 kg, 1 khối? | Cước tham khảo của Vận Tải Bắc Nam tuyến Sài Gòn – Hà Nội là 1.800 – 2.300 đ/kg hoặc 350.000 – 400.000 đ/m³; chiều Hà Nội – Sài Gòn là 1.100 – 1.200 đ/kg hoặc 250.000 – 300.000 đ/m³. Giá theo kg áp dụng cho lô hàng từ 500 kg đến 7 tấn và chưa gồm VAT, phí bốc xếp, bảo hiểm hàng hóa. Gọi {hotline} để nhận giá chính xác cho lô hàng của bạn. | /#bang-gia | Bảng giá cước các tuyến\nGửi hàng từ Sài Gòn ra Hà Nội mất bao lâu? | Gửi hàng từ Sài Gòn (TP.HCM) ra Hà Nội bằng đường bộ thường mất khoảng 2–3 ngày, bằng đường sắt khoảng 3–4 ngày. Thời gian thực tế phụ thuộc hình thức gửi (ghép hay nguyên chuyến), loại hàng và lịch xuất xe. Vận Tải Bắc Nam báo trước thời gian giao dự kiến khi nhận hàng. | /tuyen-van-chuyen/chanh-xe-sai-gon-ha-noi/ | Chành xe Sài Gòn – Hà Nội\nCước vận chuyển Bắc Nam tính theo kg hay theo khối (m³)? | Hàng nặng, nhỏ gọn được tính cước theo kg hoặc tấn; hàng nhẹ nhưng cồng kềnh (thùng xốp, bông cách nhiệt, nội thất…) được tính theo khối (m³). Nhà xe so sánh trọng lượng thực và trọng lượng quy đổi theo thể tích, sau đó áp dụng cách tính phù hợp. Liên hệ hotline để được báo giá chính xác. | /cach-tinh-trong-luong-va-the-tich-hang-hoa/ | Cách tính trọng lượng và thể tích hàng\nNên gửi hàng ghép hay thuê xe tải nguyên chuyến Bắc Nam? | Nếu hàng chưa đủ một xe (vài trăm kg đến vài tấn), gửi hàng ghép giúp tiết kiệm chi phí. Nếu hàng đủ tải, cần giao gấp, hàng giá trị cao hoặc cần giao thẳng tới kho, nên thuê xe tải nguyên chuyến (xe 5 tấn, 8 tấn, 15 tấn hoặc đầu kéo container). | /dich-vu/thue-xe-tai-nguyen-chuyen-bac-nam/ | Thuê xe tải nguyên chuyến\nVận Tải Bắc Nam nhận hàng và giao hàng ở đâu? | Vận Tải Bắc Nam có kho bãi tại TP.HCM, Đà Nẵng và Hà Nội. Bạn có thể mang hàng đến kho hoặc yêu cầu lấy hàng tận nơi, và nhận hàng tại kho hoặc được giao đến địa chỉ người nhận. Phí bốc xếp và trung chuyển được thể hiện trong báo giá. | /lien-he/ | Liên hệ Vận Tải Bắc Nam\nGửi hàng Bắc Nam cần những giấy tờ gì? | Người gửi cần cung cấp thông tin liên hệ, giấy tờ tùy thân và chứng từ chứng minh nguồn gốc hàng hóa như hóa đơn, phiếu xuất kho hoặc hợp đồng mua bán. Với hàng số lượng lớn của doanh nghiệp, nên có hóa đơn GTGT đi kèm để tránh bị xử phạt khi lưu thông trên đường. | /thu-tuc-gui-hang-bac-nam-can-giay-to-gi/ | Giấy tờ cần có khi gửi hàng\nVận Tải Bắc Nam có ký hợp đồng và xuất hóa đơn VAT không? | Có. Vận Tải Bắc Nam ký hợp đồng vận chuyển hoặc hợp đồng nguyên tắc với khách hàng doanh nghiệp, xuất hóa đơn VAT đầy đủ và ghi rõ trách nhiệm bồi thường nếu hàng hóa bị mất mát, hư hỏng trong quá trình vận chuyển. | /dieu-khoan-dich-vu/ | Điều khoản dịch vụ\nGửi xe máy Bắc Nam cần chuẩn bị gì? | Khi gửi xe máy Bắc Nam, bạn nên xả bớt xăng, tháo gương và phụ kiện dễ gãy, chuẩn bị giấy đăng ký xe và giấy tờ tùy thân. Xe được bọc lót bằng mút xốp, màng PE và cố định chắc chắn trên xe tải để tránh trầy xước trong suốt hành trình. | /dich-vu/van-chuyen-xe-may-o-to-bac-nam/ | Vận chuyển xe máy, ô tô\nLàm sao để nhận báo giá vận chuyển nhanh? | Gọi {hotline} hoặc gửi biểu mẫu trên trang Liên hệ, kèm loại hàng, trọng lượng hoặc kích thước, điểm nhận, điểm giao và thời gian cần hàng đến nơi. Với máy móc hoặc hàng quá khổ, nên gửi thêm hình ảnh thực tế để Vận Tải Bắc Nam chọn xe và báo giá đúng. | /lien-he/ | Gửi yêu cầu báo giá",
 				),
 			),
 		),
@@ -141,6 +141,19 @@ function vbn_lines( $id, $cols = 1 ) {
 		$rows[] = array_pad( array_map( 'trim', explode( '|', $line, $cols ) ), $cols, '' );
 	}
 	return $rows;
+}
+
+/** Câu hỏi thường gặp, dùng chung cho khối trang chủ và schema: [ hỏi, đáp, đường dẫn, tên link ]. */
+function vbn_faqs() {
+	$faqs = array();
+	foreach ( vbn_lines( 'faq_items', 4 ) as $row ) {
+		if ( '' === $row[1] ) {
+			continue;
+		}
+		$row[1] = str_replace( '{hotline}', 'hotline ' . vbn_opt( 'phone' ), $row[1] );
+		$faqs[] = $row;
+	}
+	return $faqs;
 }
 
 /** Trường nhiều dòng → HTML an toàn có <br>. */

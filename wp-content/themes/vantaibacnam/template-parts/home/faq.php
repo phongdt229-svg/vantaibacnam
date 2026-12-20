@@ -5,7 +5,7 @@
  * @package vantaibacnam
  */
 
-$faqs = vbn_lines( 'faq_items', 2 );
+$faqs = vbn_faqs();
 if ( ! $faqs ) {
 	return;
 }
@@ -18,6 +18,9 @@ if ( ! $faqs ) {
 				<details class="seo-faq-item"<?php echo 0 === $i ? ' open' : ''; ?>>
 					<summary><h3><?php echo esc_html( $faq[0] ); ?></h3></summary>
 					<p><?php echo esc_html( $faq[1] ); ?></p>
+					<?php if ( $faq[2] && $faq[3] ) : ?>
+						<p><a href="<?php echo esc_url( home_url( $faq[2] ) ); ?>"><?php echo esc_html( $faq[3] ); ?> →</a></p>
+					<?php endif; ?>
 				</details>
 			<?php endforeach; ?>
 		</div>

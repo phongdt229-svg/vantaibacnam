@@ -25,6 +25,7 @@ vbn_breadcrumb();
 						<div class="services-details-content">
 							<div class="vbn-content"><?php the_content(); ?></div>
 							<?php get_template_part( 'template-parts/page-links' ); ?>
+						<p class="vbn-updated">Cập nhật: <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date( 'd/m/Y' ) ); ?></time></p>
 						</div>
 						<div class="row">
 							<?php foreach ( array_slice( vbn_lines( 'why_items', 2 ), 1, 2 ) as $i => $item ) : ?>

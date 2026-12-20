@@ -292,3 +292,44 @@ a[href^="tel:"] { white-space: nowrap; }
 @keyframes slideInDown { from { transform: translate3d(0, -100%, 0); visibility: visible; } to { transform: translate3d(0, 0, 0); } }
 .mt-30 { margin-top: 30px !important; }
 .mb-20 { margin-bottom: 20px !important; }
+
+/* ===== Khối nội dung trang chủ ===== */
+.vbn-home-content { padding-top: 100px; padding-bottom: 100px; }
+.vbn-home-content .vbn-content h2 { max-width: 760px; margin: 72px auto 16px; text-align: center; font-size: 34px; line-height: 44px; font-weight: 700; color: var(--heading-color); text-wrap: balance; }
+.vbn-home-content .vbn-content h2:first-child { margin-top: 0; }
+.vbn-home-content .vbn-content h2::after { content: ""; display: block; width: 56px; height: 4px; margin: 16px auto 0; border-radius: 4px; background: var(--theme-color2); }
+.vbn-home-content .vbn-content > p { max-width: 820px; margin: 0 auto 8px; text-align: center; font-size: 17px; line-height: 29px; }
+.vbn-home-content .vbn-content > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0; padding: 0; list-style: none; counter-reset: vbn-item; }
+.vbn-home-content .vbn-content > ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vbn-home-content .vbn-content > ul > li { position: relative; margin: 0; padding: 28px; list-style: none; counter-increment: vbn-item; background: #fff; border: 1px solid #e3e9e7; border-radius: 16px; font-size: 16px; line-height: 26px; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.vbn-home-content .vbn-content > ul > li::before { content: counter(vbn-item, decimal-leading-zero); position: static; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 18px; border-radius: 12px; background: #F0FDFE; color: var(--theme-color1); font-weight: 700; font-size: 16px; }
+.vbn-home-content .vbn-item > a, .vbn-home-content .vbn-item > strong { display: block; margin-bottom: 8px; font-size: 19px; line-height: 27px; font-weight: 700; color: var(--heading-color); text-decoration: none; text-wrap: balance; }
+.vbn-home-content .vbn-item > span { display: block; }
+.vbn-home-content .vbn-item > span::first-letter { text-transform: uppercase; }
+.vbn-home-content .vbn-item > span a, .vbn-home-content .vbn-content > p a { color: var(--theme-color1); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Cả thẻ bấm được. */
+.vbn-home-content .vbn-item.is-link { padding-bottom: 62px; }
+.vbn-home-content .vbn-item.is-link > a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.vbn-home-content .vbn-item.is-link::after { content: "\2192"; position: absolute; left: 28px; bottom: 20px; font-size: 22px; line-height: 22px; color: var(--theme-color2); transition: transform .3s; }
+.vbn-home-content .vbn-item.is-link:hover, .vbn-home-content .vbn-item.is-link:focus-within { transform: translateY(-6px); border-color: var(--theme-color2); box-shadow: 0 18px 40px rgba(11, 70, 84, .12); }
+.vbn-home-content .vbn-item.is-link:hover::after { transform: translateX(8px); }
+/* Đoạn kết: lời mời báo giá. */
+.vbn-home-content .vbn-content > p:last-child { max-width: none; margin-top: 24px; padding: 32px 40px; border-radius: 16px; background: var(--theme-color1); color: #fff; }
+.vbn-home-content .vbn-content > p:last-child a { color: #fff; }
+@media (max-width: 991.98px) {
+.vbn-home-content .vbn-content > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+.vbn-home-content { padding-top: 70px; padding-bottom: 70px; }
+.vbn-home-content .vbn-content h2 { margin-top: 52px; font-size: 26px; line-height: 34px; }
+.vbn-home-content .vbn-content > ul, .vbn-home-content .vbn-content > ul:has(> li:nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.vbn-home-content .vbn-content > ul > li { padding: 22px; }
+.vbn-home-content .vbn-item.is-link { padding-bottom: 56px; }
+.vbn-home-content .vbn-item.is-link::after { left: 22px; bottom: 18px; }
+.vbn-home-content .vbn-content > p:last-child { padding: 24px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.vbn-home-content .vbn-item, .vbn-home-content .vbn-item::after { transition: none !important; }
+}
+
+.vbn-updated { font-size: 14px; color: #5a6b67; }
