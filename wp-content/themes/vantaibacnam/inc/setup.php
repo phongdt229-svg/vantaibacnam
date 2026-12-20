@@ -119,7 +119,7 @@ function vbn_assets() {
 		wp_enqueue_style( $handle, VBN_URL . $path, array( $prev ), vbn_ver( $path ) );
 		$prev = $handle;
 	}
-	$files = array( 'popper.min', 'bootstrap.min', 'magnific', 'wow', 'appear', 'swiper.min', 'waypoints.min', 'jquery.counterup.min', 'nice-select', 'gsap.min', 'ScrollTrigger.min', 'ScrollToPlugin.min', 'SplitText', 'cusor-text', 'script' );
+	$files = array( 'popper.min', 'bootstrap.min', 'magnific', 'wow', 'appear', 'swiper.min', 'waypoints.min', 'jquery.counterup.min', 'nice-select', 'gsap.min', 'ScrollTrigger.min', 'ScrollToPlugin.min', 'SplitText', 'cusor-text', 'script', 'scroller' );
 	$prev  = 'jquery';
 	foreach ( $files as $file ) {
 		$handle = 'vbn-' . strtolower( str_replace( '.', '-', $file ) );
