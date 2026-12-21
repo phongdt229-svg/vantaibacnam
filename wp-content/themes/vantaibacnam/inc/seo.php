@@ -106,11 +106,19 @@ function vbn_description() {
 	if ( is_singular() && ! post_password_required() ) {
 		$post = get_queried_object();
 		$text = $post->post_excerpt ? $post->post_excerpt : $post->post_content;
+		if ( 'vbn_team' === $post->post_type ) { // Thêm tên, chức danh để các thành viên không trùng mô tả.
+			$role = get_post_meta( $post->ID, 'vbn_role', true );
+			$text = $post->post_title . ( $role ? ' – ' . $role : '' ) . ' tại ' . get_bloginfo( 'name' ) . '. ' . $text;
+		}
 		$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $text ) ) ) );
 		return wp_html_excerpt( $text, 155, '…' );
 	}
 	if ( is_category() || is_tag() ) {
-		return wp_strip_all_tags( term_description() );
+		$text = trim( wp_strip_all_tags( term_description() ) );
+		return $text ? $text : sprintf( '%s: bài viết về gửi hàng Bắc Nam, cách tính cước, thủ tục, đóng gói và thời gian vận chuyển từ %s.', single_term_title( '', false ), get_bloginfo( 'name' ) );
+	}
+	if ( is_home() ) { // Trang 2 trở đi; trang đầu lấy từ Tùy biến.
+		return sprintf( 'Cẩm nang gửi hàng Bắc Nam của %s, trang %d: cách tính cước, thủ tục, đóng gói và thời gian vận chuyển.', get_bloginfo( 'name' ), max( 1, (int) get_query_var( 'paged' ) ) );
 	}
 	return '';
 }

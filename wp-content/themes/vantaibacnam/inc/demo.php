@@ -23,7 +23,7 @@ function vbn_demo_page() {
 		check_admin_referer( 'vbn_demo' );
 		printf( '<div class="notice notice-success"><p>Đã tạo %d mục mới. Mục đã có được giữ nguyên.</p></div>', absint( vbn_demo_import() ) );
 	}
-	echo '<p>Tạo trang, dịch vụ, tuyến, đội ngũ, đánh giá, bài viết và menu theo mẫu thiết kế. Đội ngũ và đánh giá là dữ liệu mẫu, hãy thay bằng thông tin thật trước khi đưa site lên mạng.</p>';
+	echo '<p>Tạo trang, dịch vụ, tuyến, đội ngũ, đánh giá, bài viết và menu theo mẫu thiết kế. Đội ngũ và đánh giá là dữ liệu mẫu nên được lưu ở dạng nháp, hãy thay bằng thông tin thật rồi bấm Đăng.</p>';
 	echo '<form method="post">';
 	wp_nonce_field( 'vbn_demo' );
 	submit_button( 'Nhập nội dung mẫu', 'primary', 'vbn_demo' );
@@ -109,13 +109,28 @@ function vbn_demo_image( $path, $title ) {
 function vbn_demo_item( $type, $slug, $title, $args = array() ) {
 	$existing = get_page_by_path( $slug, OBJECT, $type );
 	if ( $existing ) {
+		// Trang nháp "Chính sách bảo mật" WordPress tự tạo và chưa ai sửa: thay bằng nội dung của theme.
+		if ( 'draft' === $existing->post_status && (int) get_option( 'wp_page_for_privacy_policy' ) === $existing->ID && $existing->post_date === $existing->post_modified && ! empty( $args['content'] ) ) {
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $existing->ID,
+						'post_status'  => 'publish',
+						'post_title'   => $title,
+						'post_content' => vbn_demo_blocks( $args['content'] ),
+					)
+				)
+			);
+			return array( $existing->ID, 1 );
+		}
 		return array( $existing->ID, 0 );
 	}
 	$id = wp_insert_post(
 		wp_slash(
 			array(
 				'post_type'    => $type,
-				'post_status'  => 'publish',
+				// Người và lời đánh giá mẫu không có thật: để nháp, chờ thay bằng thông tin thật.
+				'post_status'  => in_array( $type, array( 'vbn_team', 'vbn_testimonial' ), true ) ? 'draft' : 'publish',
 				'post_name'    => $slug,
 				'post_title'   => $title,
 				'post_date'    => isset( $args['date'] ) ? $args['date'] : current_time( 'mysql' ),

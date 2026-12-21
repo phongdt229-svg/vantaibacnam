@@ -202,3 +202,15 @@ function vbn_image_editors( $editors ) {
 	array_splice( $editors, $index, 0, array( 'VBN_Image_Editor_GD' ) );
 	return $editors;
 }
+
+/** Chưa đăng thành viên nào: /doi-ngu/ báo 404 thay vì hiện trang trống. */
+add_filter( 'pre_handle_404', 'vbn_empty_team_404', 10, 2 );
+function vbn_empty_team_404( $handled, $query ) {
+	if ( $query->is_main_query() && $query->is_post_type_archive( 'vbn_team' ) && ! $query->posts ) {
+		$query->set_404();
+		status_header( 404 );
+		nocache_headers();
+		return true;
+	}
+	return $handled;
+}

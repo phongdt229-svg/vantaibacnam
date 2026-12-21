@@ -47,11 +47,13 @@ if ( ! is_front_page() && ! is_home() && ! is_search() && ! is_404() && ( ! is_a
 								<?php
 								vbn_footer_menu(
 									'footer-1',
-									array(
-										'Trang chủ'  => home_url( '/' ),
-										'Giới thiệu' => vbn_page_url( 'about' ),
-										'Đội ngũ'    => get_post_type_archive_link( 'vbn_team' ),
-										'Liên hệ'    => vbn_contact_url(),
+									array_filter(
+										array(
+											'Trang chủ'  => home_url( '/' ),
+											'Giới thiệu' => vbn_page_url( 'about' ),
+											'Đội ngũ'    => vbn_query( 'vbn_team', 1 )->have_posts() ? get_post_type_archive_link( 'vbn_team' ) : '',
+											'Liên hệ'    => vbn_contact_url(),
+										)
 									)
 								);
 								?>
