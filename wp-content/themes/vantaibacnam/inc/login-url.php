@@ -47,7 +47,8 @@ function vbn_login_route() {
 	// /admin, /login, /dashboard của WordPress sẽ làm lộ đường dẫn mới.
 	remove_action( 'template_redirect', 'wp_redirect_admin_locations', 1000 );
 
-	if ( 'wp-login.php' === $pagenow ) {
+	// wp-signup.php và wp-activate.php chuyển hướng khách tới trang đăng nhập nên cũng làm lộ đường dẫn mới.
+	if ( in_array( $pagenow, array( 'wp-login.php', 'wp-signup.php', 'wp-activate.php' ), true ) ) {
 		vbn_login_not_found();
 	}
 	// admin-ajax.php và admin-post.php phải mở vì biểu mẫu ngoài trang dùng tới.

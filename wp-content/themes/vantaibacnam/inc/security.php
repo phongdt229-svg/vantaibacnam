@@ -17,6 +17,8 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
 /* ---------- Header và thông tin phiên bản ---------- */
 
 add_action( 'send_headers', 'vbn_security_headers' );
+add_action( 'login_init', 'vbn_security_headers', 20 ); // Sau send_frame_options_header của WordPress.
+add_action( 'admin_init', 'vbn_security_headers', 20 );
 function vbn_security_headers() {
 	if ( headers_sent() ) {
 		return;
@@ -26,6 +28,10 @@ function vbn_security_headers() {
 	header( 'X-Frame-Options: SAMEORIGIN' );
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
+	// Trang quản trị giữ CSP mặc định của WordPress để không ảnh hưởng plugin.
+	if ( ! is_admin() ) {
+		header( "Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" );
+	}
 }
 
 add_filter( 'the_generator', '__return_empty_string' );
@@ -39,6 +45,10 @@ function vbn_remove_pingback_header( $headers ) {
 	unset( $headers['X-Pingback'] );
 	return $headers;
 }
+
+/* ---------- Mật khẩu ứng dụng: thêm một cửa đăng nhập qua REST, site không dùng ---------- */
+
+add_filter( 'wp_is_application_passwords_available', '__return_false' );
 
 /* ---------- Không để lộ tên đăng nhập, email ---------- */
 
@@ -121,4 +131,32 @@ function vbn_login_success( $username ) {
 	foreach ( array_keys( vbn_login_counters( $username ) ) as $key ) {
 		delete_transient( $key );
 	}
+}
+
+/* ---------- Quên mật khẩu ---------- */
+
+/** Tối đa 5 yêu cầu mỗi 15 phút từ một địa chỉ IP, tránh bị dội email. */
+add_action( 'lostpassword_post', 'vbn_lostpassword_limit' );
+function vbn_lostpassword_limit( $errors ) {
+	if ( ! did_action( 'login_init' ) ) {
+		return; // Quản trị viên gửi từ trang Thành viên.
+	}
+	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key   = 'vbn_lost_' . md5( wp_salt() . $ip );
+	$count = (int) get_transient( $key );
+	if ( $count >= 5 ) {
+		$errors->add( 'vbn_locked', '<strong>Lỗi:</strong> Bạn đã yêu cầu quá nhiều lần. Vui lòng thử lại sau 15 phút.' );
+		return;
+	}
+	set_transient( $key, $count + 1, 15 * MINUTE_IN_SECONDS );
+}
+
+/** Tài khoản không tồn tại vẫn báo như đã gửi email, để không dò được tên đăng nhập. */
+add_filter( 'lostpassword_errors', 'vbn_lostpassword_generic', 99, 2 );
+function vbn_lostpassword_generic( $errors, $user_data ) {
+	if ( $user_data || ! did_action( 'login_init' ) || in_array( 'vbn_locked', $errors->get_error_codes(), true ) || in_array( 'empty_username', $errors->get_error_codes(), true ) ) {
+		return $errors;
+	}
+	wp_safe_redirect( site_url( 'wp-login.php?checkemail=confirm', 'login' ) );
+	exit;
 }

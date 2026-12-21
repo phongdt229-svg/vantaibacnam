@@ -17,7 +17,14 @@
 
 # BEGIN Bao mat Van Tai Bac Nam
 Options -Indexes
-<FilesMatch "(?i)^(wp-config.*|readme\.html|license\.txt|xmlrpc\.php|error_log|.*\.(log|sql|bak|old|orig|save|swp|ini|sh))$">
+ServerSignature Off
+<IfModule mod_headers.c>
+	# Ca file tinh; trang PHP da co san tu theme
+	Header always unset X-Powered-By
+	Header unset X-Powered-By
+	Header set X-Content-Type-Options "nosniff"
+</IfModule>
+<FilesMatch "(?i)^(wp-config.*|readme\.html|license\.txt|xmlrpc\.php|wp-signup\.php|wp-activate\.php|wp-trackback\.php|wp-links-opml\.php|wp-mail\.php|wp-comments-post\.php|error_log|.*\.(log|sql|sql\.(gz|zip|bz2|xz)|bak|old|orig|save|swp|ini|sh))$">
 	<IfModule mod_authz_core.c>
 		Require all denied
 	</IfModule>
@@ -30,6 +37,8 @@ Options -Indexes
 RewriteEngine On
 # File, thu muc an (.git, .env...), tru .well-known dung cho SSL
 RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+# File nen dat o thu muc goc (ban sao luu)
+RewriteRule ^[^/]+\.(zip|tar|gz|tgz|rar|7z)$ - [F,L,NC]
 # Khong chay PHP trong thu muc tai len, khong goi thang file PHP cua theme va loi
 RewriteRule ^wp-content/uploads/.*\.(php[0-9]?|phtml|phar|pht)$ - [F,L,NC]
 RewriteRule ^wp-content/themes/.*\.php$ - [F,L,NC]
