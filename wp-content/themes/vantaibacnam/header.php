@@ -12,10 +12,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
+	<meta name="google-site-verification" content="GriEYcrUmX27G1RfkTP1cfvQo6dae-BxorU6kyJ0LiE" />
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 	<noscript><style>.preloader{display:none!important}.reveal{visibility:visible!important}</style></noscript>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-QW0GG35NQK"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-QW0GG35NQK');
+	</script>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
