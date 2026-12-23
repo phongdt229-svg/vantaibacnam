@@ -27,7 +27,7 @@ if ( ! $news->have_posts() ) {
 					$news->the_post();
 					$categories = get_the_category();
 					?>
-					<article class="vbn-news-card">
+					<div class="vbn-news-card"><?php // Thẻ giới thiệu, không dùng <article> để công cụ đọc nội dung chính không lấy nhầm. ?>
 						<a class="vbn-news-thumb" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true"><?php vbn_thumb( 'medium_large', 'main-home/blog-thumb.png' ); ?></a>
 						<div class="vbn-news-body">
 							<div class="vbn-news-meta">
@@ -40,7 +40,7 @@ if ( ! $news->have_posts() ) {
 							<p><?php echo esc_html( get_the_excerpt() ); ?></p>
 							<a class="vbn-news-more" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( 'Đọc thêm: ' . get_the_title() ); ?>">Đọc thêm<i class="fa-solid fa-arrow-right"></i></a>
 						</div>
-					</article>
+					</div>
 					<?php
 				endwhile;
 				wp_reset_postdata();

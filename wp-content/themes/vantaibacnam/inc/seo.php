@@ -120,8 +120,10 @@ function vbn_description() {
 		return wp_html_excerpt( $text, 155, '…' );
 	}
 	if ( is_category() || is_tag() ) {
-		$text = trim( wp_strip_all_tags( term_description() ) );
-		return $text ? $text : sprintf( '%s: bài viết về gửi hàng Bắc Nam, cách tính cước, thủ tục, đóng gói và thời gian vận chuyển từ %s.', single_term_title( '', false ), get_bloginfo( 'name' ) );
+		$text  = trim( wp_strip_all_tags( term_description() ) );
+		$text  = $text ? $text : sprintf( '%s: bài viết về gửi hàng Bắc Nam, cách tính cước, thủ tục, đóng gói và thời gian vận chuyển từ %s.', single_term_title( '', false ), get_bloginfo( 'name' ) );
+		$paged = (int) get_query_var( 'paged' );
+		return $paged > 1 ? sprintf( '%s (trang %d)', rtrim( $text, '.' ), $paged ) : $text; // Trang 2 trở đi không trùng mô tả trang đầu.
 	}
 	if ( is_home() ) { // Trang 2 trở đi; trang đầu lấy từ Tùy biến.
 		return sprintf( 'Cẩm nang gửi hàng Bắc Nam của %s, trang %d: cách tính cước, thủ tục, đóng gói và thời gian vận chuyển.', get_bloginfo( 'name' ), max( 1, (int) get_query_var( 'paged' ) ) );
@@ -135,6 +137,10 @@ function vbn_head_meta() {
 		printf( '<link rel="icon" href="%s" type="image/png" sizes="96x96">' . "\n", vbn_img( 'favicon-vantaibacnam.png' ) );
 	}
 	echo '<meta name="theme-color" content="#0B4654">' . "\n";
+	// Tác giả là doanh nghiệp (Yoast tự in thẻ này ở bài viết).
+	if ( ! ( defined( 'WPSEO_VERSION' ) && is_singular( 'post' ) ) ) {
+		printf( '<meta name="author" content="%s">' . "\n", esc_attr( get_bloginfo( 'name' ) ) );
+	}
 
 	if ( vbn_has_seo_plugin() || is_404() || is_search() ) {
 		return;
@@ -408,6 +414,15 @@ if ( defined( 'WPSEO_VERSION' ) ) {
 
 	add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
 
+	// Trang không có ảnh đại diện (vd. trang chủ): dùng ảnh banner cho og:image / twitter:image.
+	add_filter( 'wpseo_add_opengraph_additional_images', 'vbn_yoast_og_image' );
+	function vbn_yoast_og_image( $images ) {
+		if ( is_object( $images ) && method_exists( $images, 'has_images' ) && ! $images->has_images() ) {
+			$images->add_image_by_url( VBN_URL . '/assets/images/main-home/banner-img.png' );
+		}
+		return $images;
+	}
+
 	// Bỏ nhãn "Written by" (tên tài khoản) trong thẻ chia sẻ.
 	add_filter( 'wpseo_enhanced_slack_data', '__return_empty_array' );
 
@@ -433,6 +448,9 @@ if ( defined( 'WPSEO_VERSION' ) ) {
 			}
 			if ( in_array( 'WebSite', $type, true ) ) {
 				$piece['publisher'] = $ref;
+			}
+			if ( array_intersect( array( 'WebPage', 'CollectionPage' ), $type ) && empty( $piece['author'] ) ) {
+				$piece['author'] = $ref;
 			}
 			$out[] = $piece;
 		}
