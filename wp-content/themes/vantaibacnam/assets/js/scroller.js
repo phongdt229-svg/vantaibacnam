@@ -13,6 +13,16 @@ document.querySelectorAll( '.vbn-scroller' ).forEach( function ( box ) {
 			track.scrollBy( { left: button.dataset.dir * ( card.offsetWidth + parseFloat( getComputedStyle( track ).columnGap ) ) } );
 		} );
 	} );
+	// Bật snap ở lần chạm/cuộn đầu tiên (xem ghi chú trong wp.css).
+	function snap() {
+		track.classList.add( 'is-snap' );
+	}
+	[ 'pointerdown', 'touchstart', 'wheel', 'keydown' ].forEach( function ( type ) {
+		track.addEventListener( type, snap, { once: true, passive: true } );
+	} );
+	buttons.forEach( function ( button ) {
+		button.addEventListener( 'click', snap, { once: true } );
+	} );
 	track.addEventListener( 'scroll', update, { passive: true } );
 	window.addEventListener( 'resize', update );
 	update();

@@ -346,7 +346,9 @@ p.vbn-h4, p.vbn-h5 { margin-bottom: 1rem; }
 /* ===== Khối tin tức cuộn ngang ===== */
 .latest-blog-section-one { padding-bottom: 80px; }
 .main-footer-one { margin-top: 0; }
-.vbn-scroller-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 6px 2px 16px; scrollbar-width: thin; scrollbar-color: var(--theme-color1) #e3e9e7; }
+.vbn-scroller-track { display: flex; gap: 24px; overflow-x: auto; scroll-behavior: smooth; padding: 6px 2px 16px; scrollbar-width: thin; scrollbar-color: var(--theme-color1) #e3e9e7; }
+/* Snap chỉ bật khi người dùng bắt đầu cuộn: snap tự cuộn lúc tải khiến Chrome bỏ đo LCP (PageSpeed báo NO_LCP). */
+.vbn-scroller-track.is-snap { scroll-snap-type: x mandatory; }
 .vbn-news-card { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; background: #fff; border: 1px solid #e3e9e7; border-radius: 16px; overflow: hidden; }
 .vbn-news-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .4s; }
 .vbn-news-thumb { display: block; overflow: hidden; }
