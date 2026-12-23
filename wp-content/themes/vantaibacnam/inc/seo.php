@@ -44,11 +44,17 @@ function vbn_document_title( $title ) {
 	if ( vbn_has_seo_plugin() ) {
 		return $title;
 	}
+	$custom = vbn_custom_title();
+	return $custom ? esc_html( $custom ) : $title;
+}
+
+/** Tiêu đề khai báo trong Tùy biến cho trang đang xem; rỗng = dùng mặc định. */
+function vbn_custom_title() {
 	$custom = is_front_page() ? vbn_opt( 'seo_title' ) : vbn_page_seo( 'title' );
 	if ( ! $custom && is_singular( 'post' ) && mb_strlen( single_post_title( '', false ) . get_bloginfo( 'name' ) ) > 57 ) {
 		$custom = single_post_title( '', false );
 	}
-	return $custom ? esc_html( $custom ) : $title;
+	return (string) $custom;
 }
 
 /** URL chuẩn của trang đang xem, gồm cả trang danh sách và phân trang. */
@@ -302,4 +308,101 @@ function vbn_schema_home( $home, $business ) {
 		);
 	}
 	return $graph;
+}
+
+/*
+ * Dùng chung SEO của theme với Yoast SEO (theme ngừng tự in thẻ meta khi Yoast bật, xem vbn_head_meta):
+ * - Tiêu đề, mô tả khai báo trong Tùy biến (trang chủ, seo_pages) khi ô tương ứng trong Yoast để trống.
+ * - Doanh nghiệp (LocalBusiness), bảng giá, dịch vụ và hỏi đáp vào schema của Yoast.
+ * - Không lập chỉ mục trang thẻ, tác giả, ngày; bỏ thẻ và tác giả khỏi sitemap.
+ * Plugin nạp trước theme nên WPSEO_VERSION đã có khi chạy tới đây.
+ */
+if ( defined( 'WPSEO_VERSION' ) ) {
+	/** Giá trị Yoast nhập riêng cho trang đang xem (trang đơn), rỗng nếu chưa nhập. */
+	function vbn_yoast_own( $key ) {
+		$id = is_front_page() ? (int) get_option( 'page_on_front' ) : ( is_singular() ? get_queried_object_id() : 0 );
+		return $id ? trim( (string) get_post_meta( $id, '_yoast_wpseo_' . $key, true ) ) : '';
+	}
+
+	add_filter( 'wpseo_title', 'vbn_yoast_title', 20 );
+	function vbn_yoast_title( $title ) {
+		if ( is_404() || is_search() || vbn_yoast_own( 'title' ) ) {
+			return $title;
+		}
+		$custom = vbn_custom_title();
+		return $custom ? $custom : $title;
+	}
+
+	add_filter( 'wpseo_metadesc', 'vbn_yoast_description', 20 );
+	function vbn_yoast_description( $desc ) {
+		if ( is_404() || is_search() || vbn_yoast_own( 'metadesc' ) ) {
+			return $desc;
+		}
+		$custom = trim( vbn_description() );
+		return $custom ? $custom : $desc;
+	}
+
+	add_filter( 'wpseo_opengraph_title', 'vbn_yoast_og_title', 20 );
+	function vbn_yoast_og_title( $title ) {
+		return vbn_yoast_own( 'opengraph-title' ) ? $title : vbn_yoast_title( $title );
+	}
+
+	add_filter( 'wpseo_opengraph_desc', 'vbn_yoast_og_description', 20 );
+	function vbn_yoast_og_description( $desc ) {
+		return vbn_yoast_own( 'opengraph-description' ) ? $desc : vbn_yoast_description( $desc );
+	}
+
+	add_filter( 'wpseo_robots_array', 'vbn_yoast_robots' );
+	function vbn_yoast_robots( $robots ) {
+		if ( is_tag() || is_author() || is_date() ) {
+			$robots['index']  = 'noindex';
+			$robots['follow'] = 'follow';
+		}
+		return $robots;
+	}
+
+	add_filter( 'wpseo_sitemap_exclude_taxonomy', 'vbn_yoast_sitemap_taxonomy', 10, 2 );
+	function vbn_yoast_sitemap_taxonomy( $exclude, $taxonomy ) {
+		return 'post_tag' === $taxonomy ? true : $exclude;
+	}
+
+	add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
+
+	// Bỏ nhãn "Written by" (tên tài khoản) trong thẻ chia sẻ.
+	add_filter( 'wpseo_enhanced_slack_data', '__return_empty_array' );
+
+	/**
+	 * Thêm doanh nghiệp, bảng giá, dịch vụ, hỏi đáp của theme vào schema Yoast; bỏ phần Yoast đã có.
+	 * Tác giả, đơn vị xuất bản là doanh nghiệp, không dùng Person (lộ ảnh Gravatar theo email tài khoản).
+	 */
+	add_filter( 'wpseo_schema_graph', 'vbn_yoast_schema', 20 );
+	function vbn_yoast_schema( $graph ) {
+		if ( ! is_array( $graph ) || is_404() || is_search() ) {
+			return $graph;
+		}
+		$ref = array( '@id' => home_url( '/' ) . '#business' );
+		$out = array();
+		foreach ( $graph as $piece ) {
+			$type = isset( $piece['@type'] ) ? (array) $piece['@type'] : array();
+			if ( in_array( 'Person', $type, true ) ) {
+				continue;
+			}
+			if ( in_array( 'Article', $type, true ) ) {
+				$piece['author']    = $ref;
+				$piece['publisher'] = $ref;
+			}
+			if ( in_array( 'WebSite', $type, true ) ) {
+				$piece['publisher'] = $ref;
+			}
+			$out[] = $piece;
+		}
+		foreach ( vbn_schema() as $piece ) {
+			$type = isset( $piece['@type'] ) ? $piece['@type'] : '';
+			if ( in_array( $type, array( 'WebSite', 'WebPage', 'BreadcrumbList', 'BlogPosting' ), true ) ) {
+				continue;
+			}
+			$out[] = $piece;
+		}
+		return $out;
+	}
 }
