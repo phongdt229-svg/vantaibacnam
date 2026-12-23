@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
-	<noscript><style>.preloader{display:none!important}.reveal{visibility:visible!important}</style></noscript>
+	<noscript><style>.reveal{visibility:visible!important}</style></noscript>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-QW0GG35NQK"></script>
 	<script>
@@ -31,7 +31,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_body_open(); ?>
 <a class="screen-reader-text skip-link" href="#noi-dung">Đến nội dung chính</a>
 <div class="page-wrapper">
-	<div class="preloader"><div class="loader"></div></div>
 
 	<header class="main-header <?php echo is_front_page() ? 'header-style-one' : 'inner_page__header'; ?>">
 		<div class="header-lower">
@@ -118,10 +117,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
 		</div>
 		<div class="offcanvas-body sidebar__body">
-			<h5 class="text-white mb-20">Giới thiệu</h5>
+			<p class="vbn-h5 text-white mb-20">Giới thiệu</p>
 			<p class="sidebar__text"><?php echo esc_html( vbn_opt( 'footer_desc' ) ); ?></p>
 			<div class="sidebar__contact-info mt-30">
-				<h5 class="text-white mb-20">Thông tin liên hệ</h5>
+				<p class="vbn-h5 text-white mb-20">Thông tin liên hệ</p>
 				<ul>
 					<li><i class="fa-solid fa-location-dot"></i> <span><?php echo esc_html( vbn_opt( 'areas' ) ); ?></span></li>
 					<li class="py-2"><i class="fa-solid fa-phone-volume"></i> <a href="<?php echo esc_url( vbn_tel() ); ?>"><?php echo esc_html( vbn_opt( 'phone' ) ); ?></a></li>

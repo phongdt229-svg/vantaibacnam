@@ -49,7 +49,7 @@ function vbn_thumb( $size, $fallback, $alt = null ) {
 function vbn_logo( $plate = false ) {
 	$image = wp_get_attachment_image_src( (int) get_theme_mod( 'custom_logo' ), 'full' );
 	if ( ! $image ) {
-		$image = array( VBN_URL . '/assets/images/logo-vantaibacnam.webp', 664, 152 );
+		$image = array( VBN_URL . '/assets/images/logo-vantaibacnam-440.webp', 440, 101 );
 	}
 	printf(
 		'<a class="vbn-logo%s" href="%s"><img src="%s" width="%d" height="%d" alt="%s"></a>',

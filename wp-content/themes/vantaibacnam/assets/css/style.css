@@ -1564,15 +1564,16 @@ Section Title
   margin-left: 170px;
   margin-top: 45px;
 }
-.banner-section-one .banner-wrapper .safly-list h4 {
+.banner-section-one .banner-wrapper .safly-list .vbn-h4 {
   display: inline-block;
+  color: var(--heading-color);
   background: rgba(11, 70, 84, 0.0509803922);
   font-weight: 500;
   font-size: 22px;
   padding: 20px 50px 20px 25px;
   border-radius: 10px;
 }
-.banner-section-one .banner-wrapper .safly-list h4 i {
+.banner-section-one .banner-wrapper .safly-list .vbn-h4 i {
   color: #FF6D45;
   margin-right: 10px;
   font-size: 25px;
@@ -1718,18 +1719,18 @@ Section Title
     grid-gap: 70px;
   }
 }
-.banner-section-one .banner-content-wrap .banner-botton-since .since-title h4 {
+.banner-section-one .banner-content-wrap .banner-botton-since .since-title .vbn-h4 {
   font-family: var(--title-font);
   color: var(--theme-color-white);
   font-weight: 500;
   font-size: 18px;
   margin-bottom: 5px;
 }
-.banner-section-one .banner-content-wrap .banner-botton-since .since-title h4 span {
+.banner-section-one .banner-content-wrap .banner-botton-since .since-title .vbn-h4 span {
   display: inline-block;
   color: var(--theme-color2);
 }
-.banner-section-one .banner-content-wrap .banner-botton-since .since-title h5 {
+.banner-section-one .banner-content-wrap .banner-botton-since .since-title .vbn-h5 {
   font-family: var(--title-font);
   color: var(--theme-color-white);
   font-weight: 500;

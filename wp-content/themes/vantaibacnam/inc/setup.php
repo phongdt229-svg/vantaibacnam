@@ -109,6 +109,14 @@ function vbn_font_hints( $urls, $type ) {
 	return $urls;
 }
 
+/** Trang chủ: tải sớm ảnh nền banner (phần tử lớn nhất màn hình đầu), CSS mới gọi tới thì đã muộn. */
+add_action( 'wp_head', 'vbn_preload_hero', 2 );
+function vbn_preload_hero() {
+	if ( is_front_page() ) {
+		printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( VBN_URL . '/assets/images/main-home/banner-conent-bg.webp' ) );
+	}
+}
+
 add_action( 'wp_enqueue_scripts', 'vbn_assets' );
 function vbn_assets() {
 	wp_enqueue_style( 'vbn-fonts', 'https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
