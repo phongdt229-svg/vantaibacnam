@@ -54,7 +54,9 @@ function vbn_demo_blocks( $text ) {
 			$out .= '<!-- wp:list --><ul class="wp-block-list">' . $list . "</ul><!-- /wp:list -->\n\n";
 			$list = '';
 		}
-		if ( 0 === strpos( $line, '## ' ) ) {
+		if ( 0 === strpos( $line, '### ' ) ) {
+			$out .= '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html( substr( $line, 4 ) ) . "</h3><!-- /wp:heading -->\n\n";
+		} elseif ( 0 === strpos( $line, '## ' ) ) {
 			$out .= '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( substr( $line, 3 ) ) . "</h2><!-- /wp:heading -->\n\n";
 		} elseif ( '' !== $line ) {
 			$out .= '<!-- wp:paragraph --><p>' . vbn_demo_inline( $line ) . "</p><!-- /wp:paragraph -->\n\n";

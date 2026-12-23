@@ -35,7 +35,7 @@ function vbn_sections() {
 		'hero'    => array(
 			'Trang chủ: Banner',
 			array(
-				'hero_title'     => array( 'Tiêu đề (mỗi dòng một hàng)', 'textarea', "Vận tải Bắc Nam\nchành xe gửi hàng\nSài Gòn – Hà Nội" ),
+				'hero_title'     => array( 'Tiêu đề (mỗi dòng một hàng)', 'textarea', "Vận chuyển hàng\nBắc Nam – chành xe\nSài Gòn – Hà Nội" ),
 				'hero_desc'      => array( 'Mô tả', 'textarea', 'Vận Tải Bắc Nam là chành xe vận chuyển hàng Bắc Nam và hàng liên tỉnh: nhận gửi hàng ghép, hàng lẻ và cho thuê xe tải nguyên chuyến tuyến Sài Gòn – Đà Nẵng – Hà Nội, có hợp đồng và hóa đơn VAT.' ),
 				'hero_hotline'   => array( 'Nhãn hotline', 'text', 'Hotline báo giá 24/7' ),
 				'hero_since'     => array( 'Năm bắt đầu hoạt động (để trống = ẩn)', 'text', '2026' ),
@@ -158,7 +158,8 @@ function vbn_faqs() {
 
 /** Trường nhiều dòng → HTML an toàn có <br>. */
 function vbn_br( $text ) {
-	return str_replace( array( "\r\n", "\n" ), '<br>', esc_html( trim( $text ) ) );
+	// Giữ xuống dòng sau <br> để chữ hai dòng không dính nhau khi máy đọc nội dung (vd. "hàng<br>Bắc").
+	return str_replace( array( "\r\n", "\n" ), "<br>\n", esc_html( trim( $text ) ) );
 }
 
 /** Link tel: từ số hiển thị. */

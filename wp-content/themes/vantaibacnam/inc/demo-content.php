@@ -1,6 +1,6 @@
 <?php
 /**
- * Dữ liệu cho "Nhập nội dung mẫu". Cú pháp content: "## " tiêu đề, "- " danh sách, còn lại là đoạn văn.
+ * Dữ liệu cho "Nhập nội dung mẫu". Cú pháp content: "## " tiêu đề, "### " tiêu đề con (câu hỏi trong mục "Câu hỏi thường gặp" → schema FAQPage), "- " danh sách, còn lại là đoạn văn.
  *
  * @package vantaibacnam
  */
@@ -220,6 +220,22 @@ Cước phụ thuộc tuyến, trọng lượng hoặc số khối, loại hàng
 - Ký hợp đồng hoặc xác nhận đơn, hẹn lịch lấy hàng
 - Hàng được cân, đo, dán nhãn và xếp lên xe
 - Theo dõi hành trình bằng GPS, giao hàng và ký biên bản giao nhận
+## Vì sao chọn Vận Tải Bắc Nam?
+- Kho bãi tại TP.HCM, Đà Nẵng và Hà Nội, nhận hàng trước khi xe chạy
+- Hợp đồng vận chuyển, hóa đơn VAT, mức bồi thường ghi rõ trong hợp đồng
+- Theo dõi hành trình bằng GPS trên toàn tuyến
+- Xe tải từ 1 đến 30 tấn, gửi ghép hoặc nguyên chuyến
+## Câu hỏi thường gặp
+### Gửi hàng liên tỉnh mất bao lâu?
+Đường bộ Sài Gòn – Hà Nội khoảng 2–3 ngày, TP.HCM – Đà Nẵng khoảng 1–2 ngày, Sài Gòn – Hải Phòng, Bắc Ninh khoảng 3–4 ngày. Thời gian giao dự kiến được báo khi nhận hàng.
+### Gửi hàng liên tỉnh tối thiểu bao nhiêu kg?
+Giá theo kg áp dụng cho lô hàng từ 500 kg đến 7 tấn. Lô nhỏ hơn vẫn nhận, vui lòng liên hệ để được báo giá theo lô.
+### Có lấy hàng và giao hàng tận nơi không?
+Có. Bạn mang hàng đến kho hoặc yêu cầu lấy tận nơi, người nhận lấy tại kho hoặc được giao đến địa chỉ. Phí bốc xếp và trung chuyển được ghi trong báo giá.
+### Hàng nào không nhận vận chuyển liên tỉnh?
+Hàng cấm, hàng không rõ nguồn gốc và hàng nguy hiểm không có giấy phép. Xem [điều khoản dịch vụ](/dieu-khoan-dich-vu/).
+## Dịch vụ liên quan
+Xem thêm [vận chuyển hàng Bắc Nam](/), [vận chuyển hàng nội địa](/dich-vu/van-chuyen-hang-noi-dia/), [vận chuyển hàng đi đường bộ](/dich-vu/van-chuyen-hang-duong-bo/) và [vận chuyển hàng đi Hà Nội](/tuyen-van-chuyen/van-chuyen-hang-di-ha-noi/).
 [Gửi yêu cầu báo giá](/lien-he/) hoặc gọi hotline để được tư vấn tuyến và lịch xe.",
 		),
 		array(
@@ -243,6 +259,22 @@ Hàng cấm, hàng không rõ nguồn gốc không được nhận vận chuyể
 Doanh nghiệp có thể ký hợp đồng theo chuyến hoặc dài hạn, nhận hóa đơn VAT và đối soát chứng từ theo kỳ. Xem [vận chuyển hàng cho doanh nghiệp](/dich-vu/van-chuyen-hang-doanh-nghiep-bac-nam/).
 ## Chứng từ cần chuẩn bị
 Hàng nội địa không cần tờ khai hải quan, nhưng nên có hóa đơn hoặc chứng từ chứng minh nguồn gốc. Xem [thủ tục gửi hàng Bắc Nam](/thu-tuc-gui-hang-bac-nam-can-giay-to-gi/).
+## Cước vận chuyển nội địa tham khảo
+- Sài Gòn – Hà Nội: 1.800 – 2.300 đ/kg hoặc 350.000 – 400.000 đ/m³
+- Hà Nội – Sài Gòn: 1.100 – 1.200 đ/kg hoặc 250.000 – 300.000 đ/m³
+- Sài Gòn – Hải Phòng, Bắc Ninh: 2.000 – 2.300 đ/kg hoặc 400.000 – 450.000 đ/m³
+Container, xe lạnh và xe nguyên chuyến báo giá theo chuyến. Giá chưa gồm VAT, phí bốc xếp và bảo hiểm hàng hóa. Xem đủ các tuyến tại [bảng giá cước](/#bang-gia).
+## Câu hỏi thường gặp
+### Vận chuyển hàng nội địa khác vận chuyển quốc tế thế nào?
+Hàng nội địa đi trong lãnh thổ Việt Nam nên không làm thủ tục hải quan, chỉ cần chứng từ chứng minh nguồn gốc như hóa đơn, phiếu xuất kho hoặc hợp đồng mua bán.
+### Nên chọn xe tải, container hay đường sắt?
+Xe tải hợp với hàng ghép và hàng cần giao tận nơi. Container hợp với lô hàng lớn cần niêm phong. Đường sắt hợp với hàng nặng, số lượng lớn và không gấp.
+### Doanh nghiệp có được ký hợp đồng và xuất hóa đơn VAT không?
+Có. Doanh nghiệp ký hợp đồng theo chuyến hoặc dài hạn, nhận hóa đơn VAT và đối soát chứng từ theo kỳ.
+### Hàng hóa có được bảo hiểm không?
+Hàng hóa được mua bảo hiểm theo yêu cầu, mức bồi thường khi mất mát, hư hỏng ghi rõ trong hợp đồng.
+## Dịch vụ liên quan
+Xem thêm [vận chuyển hàng Bắc Nam](/), [vận chuyển hàng liên tỉnh](/dich-vu/van-chuyen-hang-lien-tinh/), [vận chuyển hàng đi đường bộ](/dich-vu/van-chuyen-hang-duong-bo/) và [vận chuyển hàng đi Hà Nội](/tuyen-van-chuyen/van-chuyen-hang-di-ha-noi/).
 ## Nhận báo giá
 Cho biết loại hàng, khối lượng, điểm đi, điểm đến và thời gian cần giao để được [báo giá](/lien-he/) theo kg, theo khối hoặc theo chuyến.",
 		),
@@ -269,6 +301,22 @@ Cho biết loại hàng, khối lượng, điểm đi, điểm đến và thời
 Hàng rất nặng, số lượng lớn và không gấp có thể tiết kiệm hơn khi đi [đường sắt](/dich-vu/van-chuyen-hang-bac-nam-bang-duong-sat/). Xem bài [so sánh vận chuyển đường bộ và đường sắt](/so-sanh-van-chuyen-duong-bo-va-duong-sat-bac-nam/).
 ## Giá cước đường bộ
 Hàng ghép tính theo kg hoặc theo khối, nguyên chuyến báo giá theo chuyến. Sài Gòn – Hà Nội tham khảo 1.800 – 2.300 đ/kg hoặc 350.000 – 400.000 đ/m³, chưa gồm VAT, phí bốc xếp và bảo hiểm hàng hóa. Xem [bảng giá cước](/#bang-gia) và [cách tính trọng lượng, thể tích](/cach-tinh-trong-luong-va-the-tich-hang-hoa/).
+## Quy trình gửi hàng đường bộ
+- Gửi thông tin hàng, điểm nhận và điểm giao để nhận báo giá
+- Xác nhận đơn hoặc ký hợp đồng, hẹn lịch lấy hàng
+- Hàng được cân, đo, dán nhãn, chằng buộc trên xe
+- Theo dõi hành trình bằng GPS, giao hàng và ký biên bản giao nhận
+## Câu hỏi thường gặp
+### Gửi hàng đường bộ Sài Gòn – Hà Nội mất mấy ngày?
+Khoảng 2–3 ngày, tính từ khi xe xuất bến. Hàng ghép phụ thuộc lịch gom hàng, xe nguyên chuyến chạy thẳng nên chủ động hơn.
+### Cước đường bộ tính theo kg hay theo khối?
+Hàng nặng, nhỏ gọn tính theo kg; hàng nhẹ, cồng kềnh tính theo khối (m³). Nhà xe so trọng lượng thực với trọng lượng quy đổi theo thể tích rồi áp cách tính phù hợp.
+### Gửi đường bộ hay đường sắt rẻ hơn?
+Hàng rất nặng, số lượng lớn và không gấp thường tiết kiệm hơn khi đi đường sắt. Hàng ghép, hàng cần giao nhanh hoặc giao tận nơi nên đi đường bộ.
+### Có theo dõi được hàng trên đường không?
+Có. Xe được theo dõi hành trình bằng GPS trên toàn tuyến.
+## Dịch vụ liên quan
+Xem thêm [vận chuyển hàng Bắc Nam](/), [vận chuyển hàng liên tỉnh](/dich-vu/van-chuyen-hang-lien-tinh/), [vận chuyển hàng nội địa](/dich-vu/van-chuyen-hang-noi-dia/) và [vận chuyển hàng đi Hà Nội](/tuyen-van-chuyen/van-chuyen-hang-di-ha-noi/).
 [Gửi yêu cầu báo giá](/lien-he/) để được xác nhận giá và lịch xe.",
 		),
 	),
@@ -332,6 +380,17 @@ Hàng được giao tận nơi trong nội thành và ngoại thành Hà Nội, 
 - Hàng hóa của xưởng, doanh nghiệp, cửa hàng
 - Đồ nội thất, đồ gia dụng khi [chuyển nhà](/dich-vu/chuyen-nha-tron-goi-bac-nam/)
 - [Xe máy, ô tô](/dich-vu/van-chuyen-xe-may-o-to-bac-nam/), [máy móc thiết bị](/dich-vu/van-chuyen-may-moc-hang-qua-kho/)
+## Câu hỏi thường gặp
+### Gửi hàng từ TP.HCM đi Hà Nội bao nhiêu tiền 1 kg?
+Cước tham khảo 1.800 – 2.300 đ/kg hoặc 350.000 – 400.000 đ/m³, áp dụng cho lô hàng từ 500 kg đến 7 tấn, chưa gồm VAT, phí bốc xếp và bảo hiểm hàng hóa.
+### Vận chuyển hàng đi Hà Nội mất bao lâu?
+Từ TP.HCM và Bình Dương khoảng 2–3 ngày đường bộ, từ Đà Nẵng khoảng 1–2 ngày. Đi đường sắt từ TP.HCM khoảng 3–4 ngày.
+### Có giao tận nơi trong nội thành Hà Nội không?
+Có. Hàng được giao tận nơi nội thành và ngoại thành Hà Nội. Hàng cồng kềnh nên báo trước giờ giao và đường vào vì nhiều tuyến phố hạn chế giờ xe tải.
+### Xe đi Hà Nội xuất bến khi nào?
+Xe từ TP.HCM xuất bến hằng ngày. Các điểm đi khác vui lòng liên hệ để được báo lịch xe.
+## Dịch vụ liên quan
+Xem thêm [vận chuyển hàng Bắc Nam](/), [vận chuyển hàng liên tỉnh](/dich-vu/van-chuyen-hang-lien-tinh/), [vận chuyển hàng nội địa](/dich-vu/van-chuyen-hang-noi-dia/) và [vận chuyển hàng đi đường bộ](/dich-vu/van-chuyen-hang-duong-bo/).
 ## Đặt chuyến
 [Gửi yêu cầu báo giá](/lien-he/) kèm loại hàng, khối lượng và địa chỉ giao tại Hà Nội. Chiều ngược lại xem [gửi hàng Hà Nội – TP.HCM](/tuyen-van-chuyen/gui-hang-ha-noi-tphcm/).",
 			'meta'    => array(

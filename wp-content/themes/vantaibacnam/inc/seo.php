@@ -234,6 +234,14 @@ function vbn_schema() {
 			'provider'    => $ref,
 		);
 	}
+	$questions = is_singular() ? vbn_content_faqs( get_queried_object() ) : array();
+	if ( $questions ) {
+		$graph[] = array(
+			'@type'      => 'FAQPage',
+			'@id'        => get_permalink() . '#faq',
+			'mainEntity' => $questions,
+		);
+	}
 	if ( is_singular() ) {
 		$graph[] = array(
 			'@type'        => 'WebPage',
@@ -245,6 +253,38 @@ function vbn_schema() {
 		);
 	}
 	return $graph;
+}
+
+/**
+ * Hỏi đáp trong nội dung: mục H2 "Câu hỏi thường gặp", mỗi câu hỏi là một H3, câu trả lời là phần bên dưới.
+ *
+ * @return array Các Question cho schema FAQPage, rỗng nếu trang không có mục này.
+ */
+function vbn_content_faqs( $post ) {
+	if ( ! $post instanceof WP_Post || post_password_required( $post ) ) {
+		return array();
+	}
+	if ( ! preg_match( '#<h2[^>]*>[^<]*Câu hỏi thường gặp[^<]*</h2>(.*?)(?=<h2|\z)#su', $post->post_content, $section ) ) {
+		return array();
+	}
+	preg_match_all( '#<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|\z)#su', $section[1], $items, PREG_SET_ORDER );
+	$questions = array();
+	foreach ( $items as $item ) {
+		$question = trim( wp_strip_all_tags( $item[1] ) );
+		$answer   = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( preg_replace( '/<!--.*?-->/s', ' ', $item[2] ) ) ) );
+		if ( '' === $question || '' === $answer ) {
+			continue;
+		}
+		$questions[] = array(
+			'@type'          => 'Question',
+			'name'           => html_entity_decode( $question, ENT_QUOTES, 'UTF-8' ),
+			'acceptedAnswer' => array(
+				'@type' => 'Answer',
+				'text'  => html_entity_decode( $answer, ENT_QUOTES, 'UTF-8' ),
+			),
+		);
+	}
+	return $questions;
 }
 
 function vbn_schema_home( $home, $business ) {
