@@ -44,8 +44,20 @@ function vbn_demo_inline( $text ) {
 function vbn_demo_blocks( $text ) {
 	$out  = '';
 	$list = '';
+	$rows = array();
 	foreach ( array_merge( explode( "\n", $text ), array( '' ) ) as $line ) {
 		$line = trim( $line );
+		// Bảng: "| a | b |", dòng đầu là tiêu đề, dòng "|---|" bị bỏ qua.
+		if ( 0 === strpos( $line, '|' ) ) {
+			if ( ! preg_match( '/^\|[\s:|-]+\|$/', $line ) ) {
+				$rows[] = array_map( 'trim', explode( '|', trim( $line, '|' ) ) );
+			}
+			continue;
+		}
+		if ( $rows ) {
+			$out .= vbn_demo_table( $rows );
+			$rows = array();
+		}
 		if ( 0 === strpos( $line, '- ' ) ) {
 			$list .= '<!-- wp:list-item --><li>' . vbn_demo_inline( substr( $line, 2 ) ) . '</li><!-- /wp:list-item -->';
 			continue;
@@ -63,6 +75,23 @@ function vbn_demo_blocks( $text ) {
 		}
 	}
 	return trim( $out );
+}
+
+/** Khối bảng Gutenberg từ các dòng đã tách ô; dòng đầu là tiêu đề. */
+function vbn_demo_table( $rows ) {
+	$cell = function ( $row, $tag ) {
+		$html = '';
+		foreach ( $row as $c ) {
+			$html .= '<' . $tag . '>' . vbn_demo_inline( $c ) . '</' . $tag . '>';
+		}
+		return '<tr>' . $html . '</tr>';
+	};
+	$head = $cell( array_shift( $rows ), 'th' );
+	$body = '';
+	foreach ( $rows as $row ) {
+		$body .= $cell( $row, 'td' );
+	}
+	return '<!-- wp:table --><figure class="wp-block-table"><table class="has-fixed-layout"><thead>' . $head . '</thead><tbody>' . $body . "</tbody></table></figure><!-- /wp:table -->\n\n";
 }
 
 /** Chép ảnh của theme vào Thư viện (mỗi ảnh một lần). */

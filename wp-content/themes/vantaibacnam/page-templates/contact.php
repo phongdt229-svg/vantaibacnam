@@ -20,8 +20,8 @@ vbn_breadcrumb();
 				<div class="contact-autor-info">
 					<?php if ( vbn_opt( 'stat_customers' ) ) : ?>
 						<div class="autor-img-box">
-							<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor1.png' ); ?>" alt=""></div>
-							<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor2.png' ); ?>" alt=""></div>
+							<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor1.png' ); ?>" alt="<?php esc_attr_e( 'Khách hàng của Vận Tải Bắc Nam', 'vantaibacnam' ); ?>"></div>
+							<div class="author-image"><img src="<?php echo vbn_img( 'home2/contact-autor2.png' ); ?>" alt="<?php esc_attr_e( 'Khách hàng của Vận Tải Bắc Nam', 'vantaibacnam' ); ?>"></div>
 							<div class="autor-number"><?php echo esc_html( vbn_opt( 'stat_customers' ) ); ?>k+</div>
 						</div>
 						<p class="autor-desc">Khách hàng tin tưởng</p>

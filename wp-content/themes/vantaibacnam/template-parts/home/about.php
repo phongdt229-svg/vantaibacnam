@@ -18,8 +18,8 @@ $icons = array( 'about.png', 'about2.png', 'about3.png' );
 				<div class="about-thumb fade-in"><figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-thumb.png' ); ?>" alt="Xe tải chở hàng tuyến Bắc Nam"></figure></div>
 				<div class="about-autor-box fade-in">
 					<div class="autor-img-box">
-						<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-team-img.png' ); ?>" alt=""></div>
-						<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-team-img2.png' ); ?>" alt=""></div>
+						<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-team-img.png' ); ?>" alt="<?php esc_attr_e( 'Khách hàng của Vận Tải Bắc Nam', 'vantaibacnam' ); ?>"></div>
+						<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-team-img2.png' ); ?>" alt="<?php esc_attr_e( 'Khách hàng của Vận Tải Bắc Nam', 'vantaibacnam' ); ?>"></div>
 						<div class="autor-number">+<?php echo esc_html( vbn_opt( 'stat_staff' ) ); ?></div>
 					</div>
 					<div class="autor-desc"><p>Nhân sự chuyên nghiệp</p></div>

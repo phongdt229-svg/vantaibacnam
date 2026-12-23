@@ -34,13 +34,13 @@ if ( ! $reviews->have_posts() ) {
 			<div class="col-lg-6 testi-wrap">
 				<div class="testimonial-wrapper">
 					<div class="testi-thumb">
-						<figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/testi-thumb1.png' ); ?>" alt=""></figure>
+						<figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/testi-thumb1.png' ); ?>" alt="<?php esc_attr_e( 'Xe tải chở hàng tuyến Bắc Nam', 'vantaibacnam' ); ?>"></figure>
 						<span></span>
 						<div class="autor-box">
 							<?php if ( vbn_opt( 'stat_customers' ) ) : ?>
 								<div class="autor-img-box">
-									<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/testi-img1.png' ); ?>" alt=""></div>
-									<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/testi-img2.png' ); ?>" alt=""></div>
+									<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/testi-img1.png' ); ?>" alt="<?php esc_attr_e( 'Khách hàng đánh giá dịch vụ', 'vantaibacnam' ); ?>"></div>
+									<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/testi-img2.png' ); ?>" alt="<?php esc_attr_e( 'Khách hàng đánh giá dịch vụ', 'vantaibacnam' ); ?>"></div>
 									<div class="autor-number">+<?php echo esc_html( vbn_opt( 'stat_customers' ) ); ?>k</div>
 								</div>
 								<div class="autor-desc"><p>Khách hàng tin tưởng</p></div>

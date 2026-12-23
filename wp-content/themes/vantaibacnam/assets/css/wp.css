@@ -36,7 +36,7 @@
 .vbn-content h2 { font-size: 30px; }
 .vbn-content h3 { font-size: 24px; }
 .vbn-content h4 { font-size: 20px; }
-.vbn-content p a, .vbn-content li a { color: var(--theme-color2); text-decoration: underline; }
+.vbn-content p a, .vbn-content li a, .vbn-content td a { color: var(--theme-color2); text-decoration: underline; }
 .vbn-content ul:not([class*="social"]), .vbn-content ol { padding-left: 22px; }
 .vbn-content ul:not([class*="social"]) > li { list-style: disc; margin-bottom: 8px; }
 .vbn-content ol > li { list-style: decimal; margin-bottom: 8px; }
