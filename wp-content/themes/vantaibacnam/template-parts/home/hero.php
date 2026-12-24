@@ -5,7 +5,7 @@
  * @package vantaibacnam
  */
 
-$hero_image = vbn_opt( 'hero_image' ) ? vbn_opt( 'hero_image' ) : vbn_img( 'main-home/banner-img.png' );
+$hero_image = vbn_opt( 'hero_image' ) ? vbn_opt( 'hero_image' ) : vbn_img( 'van-tai/xe-tai-van-tai-bac-nam-cao-toc.webp' );
 // Kích thước ảnh mặc định, tránh xô lệch bố cục khi ảnh tải xong.
 $hero_size = vbn_opt( 'hero_image' ) ? '' : ' width="806" height="441"';
 ?>

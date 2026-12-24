@@ -116,7 +116,7 @@ function vbn_preload_hero() {
 		$img = 'main-home/banner-conent-bg.webp';
 	} else {
 		// Ảnh nền .breadcumb-area (đặt trong style.css) là LCP của trang trong; tải sớm để không phải chờ CSS.
-		$img = 'inner-image/breadcumb-bg.webp';
+		$img = 'inner-image/breadcumb-van-tai.webp';
 	}
 	printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( VBN_URL . '/assets/images/' . $img ) );
 }

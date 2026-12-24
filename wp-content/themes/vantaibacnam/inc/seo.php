@@ -147,7 +147,7 @@ function vbn_head_meta() {
 	}
 
 	$desc  = trim( vbn_description() );
-	$image = is_singular() && has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : VBN_URL . '/assets/images/main-home/banner-img.png';
+	$image = is_singular() && has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : VBN_URL . '/assets/images/van-tai/van-tai-bac-nam-og.jpg';
 	$url   = vbn_canonical();
 	if ( $url && ! is_singular() ) { // Trang đơn đã có canonical của WordPress.
 		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
@@ -218,7 +218,7 @@ function vbn_schema() {
 			'dateModified'     => get_the_modified_date( 'c' ),
 			'author'           => $ref,
 			'publisher'        => $ref,
-			'image'            => has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : VBN_URL . '/assets/images/main-home/banner-img.png',
+			'image'            => has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : VBN_URL . '/assets/images/van-tai/van-tai-bac-nam-og.jpg',
 			'mainEntityOfPage' => get_permalink(),
 		);
 	} elseif ( is_singular( 'vbn_service' ) ) {
@@ -418,7 +418,7 @@ if ( defined( 'WPSEO_VERSION' ) ) {
 	add_filter( 'wpseo_add_opengraph_additional_images', 'vbn_yoast_og_image' );
 	function vbn_yoast_og_image( $images ) {
 		if ( is_object( $images ) && method_exists( $images, 'has_images' ) && ! $images->has_images() ) {
-			$images->add_image_by_url( VBN_URL . '/assets/images/main-home/banner-img.png' );
+			$images->add_image_by_url( VBN_URL . '/assets/images/van-tai/van-tai-bac-nam-og.jpg' );
 		}
 		return $images;
 	}

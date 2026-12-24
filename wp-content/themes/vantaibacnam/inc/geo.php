@@ -23,7 +23,7 @@ function vbn_schema_business() {
 		'url'          => $home,
 		'description'  => vbn_opt( 'seo_description' ),
 		'logo'         => VBN_URL . '/assets/images/logo-vantaibacnam.webp',
-		'image'        => VBN_URL . '/assets/images/main-home/banner-img.png',
+		'image'        => VBN_URL . '/assets/images/van-tai/van-tai-bac-nam-og.jpg',
 		'telephone'    => $phone,
 		'email'        => vbn_opt( 'email' ),
 		'address'      => array(

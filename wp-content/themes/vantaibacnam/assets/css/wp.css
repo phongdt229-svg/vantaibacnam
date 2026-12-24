@@ -396,3 +396,5 @@ p.vbn-h4, p.vbn-h5 { margin-bottom: 1rem; }
 /* Chữ xám trên nền xanh đậm: sáng hơn chút để đạt tương phản 4.5:1 (WCAG AA). */
 .why-choose-section-one, .work-process-section-one { --theme-color3: #ACB8B3; }
 .footer-top-section, .main-footer-section { --theme-color3: #B8C3BE; }
+/* Banner trang chủ: ảnh chụp thật thay cho ảnh xe tách nền. */
+.banner-section-one .banner-thumb img { max-width: 92%; height: auto; border-radius: 20px; box-shadow: 0 20px 40px rgba(11, 52, 64, .18); }
