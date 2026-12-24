@@ -18,7 +18,7 @@ $about_items = array_slice( vbn_lines( 'why_items', 2 ), 0, 2 );
 		<div class="row">
 			<div class="col-lg-6">
 				<?php vbn_sec_title( 'Giới thiệu', vbn_opt( 'about_title' ), 'title-anim', '', false ); ?>
-				<div class="about-thumb"><figure class="reveal"><img src="<?php echo vbn_img( 'home2/about-thumb.png' ); ?>" alt="Vận tải hàng hóa Bắc Nam"></figure></div>
+				<div class="about-thumb"><figure class="reveal"><img src="<?php echo vbn_img( 'van-tai/doi-ngu-van-tai-bac-nam.webp' ); ?>" alt="Đội ngũ nhân viên Vận Tải Bắc Nam"></figure></div>
 			</div>
 			<div class="col-lg-6">
 				<div class="about-counter-wrapper">

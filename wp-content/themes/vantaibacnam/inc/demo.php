@@ -66,7 +66,10 @@ function vbn_demo_blocks( $text ) {
 			$out .= '<!-- wp:list --><ul class="wp-block-list">' . $list . "</ul><!-- /wp:list -->\n\n";
 			$list = '';
 		}
-		if ( 0 === strpos( $line, '### ' ) ) {
+		if ( preg_match( '/^!\[([^\]]*)\]\(([^)\s]+)\)$/', $line, $m ) ) {
+			// Ảnh của theme: "![mô tả](van-tai/ten-anh.webp)".
+			$out .= '<!-- wp:image {"sizeSlug":"large"} --><figure class="wp-block-image size-large"><img src="' . esc_url( VBN_URL . '/assets/images/' . $m[2] ) . '" alt="' . esc_attr( $m[1] ) . "\" /></figure><!-- /wp:image -->\n\n";
+		} elseif ( 0 === strpos( $line, '### ' ) ) {
 			$out .= '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html( substr( $line, 4 ) ) . "</h3><!-- /wp:heading -->\n\n";
 		} elseif ( 0 === strpos( $line, '## ' ) ) {
 			$out .= '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( substr( $line, 3 ) ) . "</h2><!-- /wp:heading -->\n\n";

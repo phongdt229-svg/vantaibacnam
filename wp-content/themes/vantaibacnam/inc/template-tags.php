@@ -274,3 +274,22 @@ function vbn_home_link() {
 		esc_url( home_url( '/' ) )
 	);
 }
+
+/** Ảnh của theme chèn trong nội dung (cú pháp "![mô tả](...)" ở demo-content): thêm kích thước và tải trễ để không xô lệch bố cục. */
+add_filter( 'render_block_core/image', 'vbn_theme_image_size' );
+function vbn_theme_image_size( $html ) {
+	$base = VBN_URL . '/assets/images/';
+	if ( false === strpos( $html, $base ) || false !== strpos( $html, ' width=' ) ) {
+		return $html;
+	}
+	return preg_replace_callback(
+		'/<img src="([^"]+)"/',
+		function ( $m ) use ( $base ) {
+			$rel = 0 === strpos( $m[1], $base ) ? substr( $m[1], strlen( $base ) ) : '';
+			$file = VBN_PATH . '/assets/images/' . $rel;
+			$size = $rel && false === strpos( $rel, '..' ) && is_readable( $file ) ? wp_getimagesize( $file ) : false;
+			return $size ? sprintf( '<img loading="lazy" decoding="async" width="%d" height="%d" src="%s"', $size[0], $size[1], $m[1] ) : $m[0];
+		},
+		$html
+	);
+}

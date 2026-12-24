@@ -16,7 +16,7 @@ vbn_breadcrumb();
 	<div class="row g-0">
 		<div class="col-xl-6">
 			<div class="contact-thumb">
-				<figure class="reveal"><img src="<?php echo vbn_img( 'home2-classic/contact-thumb.png' ); ?>" alt="Tư vấn vận chuyển hàng Bắc Nam"></figure>
+				<figure class="reveal"><img src="<?php echo vbn_img( 'van-tai/tu-van-bao-gia-van-chuyen.webp' ); ?>" alt="Nhân viên tư vấn báo giá vận chuyển hàng Bắc Nam"></figure>
 				<div class="contact-autor-info">
 					<?php if ( vbn_opt( 'stat_customers' ) ) : ?>
 						<div class="autor-img-box">

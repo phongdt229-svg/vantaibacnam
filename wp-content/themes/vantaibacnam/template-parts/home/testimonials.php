@@ -34,7 +34,7 @@ if ( ! $reviews->have_posts() ) {
 			<div class="col-lg-6 testi-wrap">
 				<div class="testimonial-wrapper">
 					<div class="testi-thumb">
-						<figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/testi-thumb1.png' ); ?>" alt="<?php esc_attr_e( 'Xe tải chở hàng tuyến Bắc Nam', 'vantaibacnam' ); ?>"></figure>
+						<figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'van-tai/giao-hang-cho-khach.webp' ); ?>" alt="<?php esc_attr_e( 'Nhân viên Vận Tải Bắc Nam giao hàng cho khách', 'vantaibacnam' ); ?>"></figure>
 						<span></span>
 						<div class="autor-box">
 							<?php if ( vbn_opt( 'stat_customers' ) ) : ?>

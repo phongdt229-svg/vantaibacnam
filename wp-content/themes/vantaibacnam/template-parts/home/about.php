@@ -15,7 +15,7 @@ $icons = array( 'about.png', 'about2.png', 'about3.png' );
 				<div class="logint-button"><a href="<?php echo esc_url( vbn_page_url( 'about' ) ); ?>">Tìm hiểu thêm<i class="fa-solid fa-arrow-right"></i><span></span></a></div>
 			</div>
 			<div class="col-lg-6">
-				<div class="about-thumb fade-in"><figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-thumb.png' ); ?>" alt="Xe tải chở hàng tuyến Bắc Nam"></figure></div>
+				<div class="about-thumb fade-in"><figure class="reveal"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'van-tai/kiem-dem-hang-trong-kho.webp' ); ?>" alt="Nhân viên kiểm đếm hàng trong kho Vận Tải Bắc Nam"></figure></div>
 				<div class="about-autor-box fade-in">
 					<div class="autor-img-box">
 						<div class="author-image"><img loading="lazy" decoding="async" src="<?php echo vbn_img( 'main-home/about-team-img.png' ); ?>" alt="<?php esc_attr_e( 'Khách hàng của Vận Tải Bắc Nam', 'vantaibacnam' ); ?>"></div>
